@@ -1017,8 +1017,8 @@ private theorem p1_S {K : Type*} [Field K] [Fintype K] [DecidableEq K] (f : p1_h
    exact p1_as f t (p1_I (mul_ne_zero a b)) (p1_aB (p1_I a) (p1_I b))
     (by simp [p1_af f M, mul_pow])
 open Polynomial in
-private noncomputable def p1_an (R : Type*) [CommRing R] (q : ℕ) : Ideal R[X] := Ideal.span {∑ i ∈
- Finset.range q, X ^ i}
+private noncomputable def p1_an (R : Type*) [CommRing R] (q : ℕ) : Ideal R[X] := Ideal.span {(∑ i ∈
+ Finset.range q, X ^ i)}
 open Polynomial in
 private noncomputable def p1_B {R : Type*} [CommRing R] (q : ℕ) : R →+* R[X] ⧸ p1_an R q :=
  (Ideal.Quotient.mk _).comp C
@@ -4385,7 +4385,7 @@ private theorem p3_bS : 3 * p3_ad 85 = p3_b (3, 0) * p3_p := by
   push_cast;ring
  have h:=p3_aH (c:=3) (d:=1) (by norm_num)
  rw[show p3_I 3 1=(85,(-1,-1)) by
-  norm_num[p3_I,p3_t,p3_O,p3_k,eps7Int,p3_i,eisensteinMul];rfl] at h
+  norm_num[p3_I,p3_t,p3_O,p3_k,eps7Int,p3_i,eisensteinMul]] at h
  refine mul_left_cancel₀ (a:=p3_b (-1,-1)) (mt p3_ap (by norm_num)) ?_
  have h1:p3_b (-1,-1)*(3*p3_ad 85) +
   p3_b (-1,1)*(p3_b (-1,-2)*p3_p)=0:=by
