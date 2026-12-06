@@ -1,0 +1,34 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "Mathoverflow495980.split_prime_seven_factors",
+    "Mathoverflow495980.eps7_cubic_dirichlet_char",
+    "Mathoverflow495980.heckeChar7_cm_curve_character",
+    "Mathoverflow495980.heckeChar7_minimal_model_all_good_primes",
+    "Mathoverflow495980.heckeChar7Conj_cm_curve_character",
+    "Mathoverflow495980.heckeCoeff7_multiplicative",
+    "Mathoverflow495980.heckeTheta7_newform",
+    "Mathoverflow495980.heckeTheta7Conj_newform",
+    "Mathoverflow495980.heckeTheta7_shift_and_gamma0_63",
+    "Mathoverflow495980.cmFundamentalPeriod_ne_zero",
+    "Mathoverflow495980.oldformCuspPeriod_integrable_and_horizontal_limit",
+    "Mathoverflow495980.oldformCuspPeriod_vanishes_of_power_congruent_one",
+    "Mathoverflow495980.heckeTheta7_modular_symbol_and_coboundary",
+    "Mathoverflow495980.heckeTheta7_rational_period_dichotomy",
+    "Mathoverflow495980.heckeTheta7_oldform_zero_period_iff",
+    "Mathoverflow495980.heckeTheta7_gammaMinPos_all_nonzero",
+    "Mathoverflow495980.heckeTheta7_infinite_counterexample_family",
+    "Mathoverflow495980.heckeTheta7Conj_gammaMinNeg_all_nonzero",
+    "Mathoverflow495980.heckeTheta7_gammaMinAbs_and_sharp_optimality",
+    "Mathoverflow495980.newform11_is_weight_two_newform",
+    "Mathoverflow495980.newform11_gamma11_exact_periods_and_disproof",
+    "Mathoverflow495980.mathoverflow_495980_disproof"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "enable_nanoda": true
+}

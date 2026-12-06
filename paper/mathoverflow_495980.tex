@@ -1,0 +1,980 @@
+\documentclass[11pt,reqno]{amsart}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage[expansion=false]{microtype}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks,hypertexnames=false]{hyperref}
+
+\numberwithin{equation}{section}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\allowdisplaybreaks
+
+\title[Nonvanishing Cusp Periods of Old Modular Forms]{Nonvanishing Cusp Periods of Old Modular Forms\\Along Prime-Power Orbits}
+
+\author{Shubham Milind Phal}
+\author{Gemini (Google DeepMind)}
+
+\subjclass[2020]{Primary 11F67, 11F11; Secondary 11G05, 11G15}
+\keywords{Periods of modular forms, oldforms, modular symbols, Manin symbols, Hecke characters, complex multiplication, cubic reciprocity, Eisenstein ideal, Atkin--Lehner involution}
+
+\begin{document}
+
+\begin{abstract}
+Let $K = \mathbb{Q}(\sqrt{-3})$ with ring of integers $\mathcal{O}_K = \mathbb{Z}[\omega]$, where $\omega = (-1 + i\sqrt{3})/2$, let $p$ be a rational prime splitting in $K$ with prime factor $\varpi \in \mathcal{O}_K$, and let $f \in S_2^{\mathrm{new}}(\Gamma_0(N), \chi) \subset S_2(\Gamma_1(N))$ be the weight-$2$ Hecke theta newform with cubic Nebentypus $\chi$ attached to the algebraic Hecke character $\psi$ of the complex-multiplication elliptic curve $E_{\varpi} : y^2 = x^3 + \varpi^2 / 4$ over $K$. On June 10, 2025, yhb asked (MathOverflow Question 495980) why, for every $\gamma \in \Gamma_1(N)$, there appears to exist an integer $k \in \mathbb{Z}$ such that the oldform period integral $\int_0^{\gamma 0} f(p^k \tau)\,d\tau$ vanishes, and whether this property extends to general weight-$2$ newforms. We resolve both questions negatively and give a complete arithmetic explanation of the small-denominator vanishing phenomenon. First, for any weight-$2$ cusp form $f \in S_2(\Gamma_1(N))$ with $N \ge 2$, any prime $p$, and any $\gamma = \bigl(\begin{smallmatrix} a & b \\ c & d \end{smallmatrix}\bigr) \in \Gamma_1(N)$, if $b = p^e b_0$ and $p^j b_0 \equiv 1 \pmod{d}$ for some $j \ge 0$ (in particular whenever $p$ is a primitive root modulo $\lvert d \rvert$), then $\int_0^{\gamma 0} f(p^{j-e} \tau)\,d\tau = 0$. Second, at the smallest prime $p = 7$ splitting in $K$, with split factors $\varpi = 1 + 3\omega$ and $\overline{\varpi} = -2 - 3\omega$, we construct $\psi$ of exact conductor $(3\varpi)$, verify the Frobenius trace identity on $E_{\varpi}$ at every good prime ideal $\mathfrak{q} \nmid 3\varpi$ via Jacobi sums and Eisenstein cubic reciprocity, and prove directly from two-dimensional theta transformation that $f_{\psi} \in S_2^{\mathrm{new}}(\Gamma_0(189), \varepsilon_7)$ has exact minimal level $N = 189$ and nonzero fundamental period $\Omega = -i\sqrt{3}\,L(f_{\psi}, 1) \ne 0$. Passing to a $96$-element Atkin--Lehner--twist quotient of $\mathbb{P}^1(\mathbb{Z}/189\mathbb{Z})$, we determine all $288$ $\varepsilon_7$-twisted Manin symbols of $f_{\psi}$ in $\frac{1}{3}\mathbb{Z}[\omega]\Omega$, prove a universal $3$-adic Eisenstein coboundary forcing $2\pi i \int_0^r f_{\psi}(\tau)\,d\tau \in (\frac{-1-2\omega}{3} + \mathbb{Z}[\omega])\Omega$ whenever $7$ divides the reduced denominator of $r$, deduce that no exponent $k < -v_7(b)$ ever yields a zero period, and reduce vanishing to an exact finite criterion over the multiplicative orbit $\langle 7 \rangle b_0 \bmod \lvert d \rvert$. This yields unconditional counterexamples $\gamma_{\min}^+ = \bigl(\begin{smallmatrix} 190 & 51 \\ 7749 & 2080 \end{smallmatrix}\bigr) \in \Gamma_1(189)$ (together with the infinite family $T^m \gamma_{\min}^+$ for $m \in \mathbb{Z}$ and the conjugate counterexample $\gamma_{\min}^- = \bigl(\begin{smallmatrix} 190 & -51 \\ -7749 & 2080 \end{smallmatrix}\bigr)$ for $\overline{\varpi}$) and $\gamma_{\min}^{\mathrm{abs}} = \bigl(\begin{smallmatrix} 11152 & 121 \\ -156681 & -1700 \end{smallmatrix}\bigr) \in \Gamma_1(189)$, along with sharp optimality: a zero period exists for every $\gamma \in \Gamma_1(189)$ satisfying $\lvert d \rvert < 1700$ or $0 < d < 2080$. Third, for the non-CM newform $f_{11}(\tau) = \eta(\tau)^2 \eta(11\tau)^2 \in S_2^{\mathrm{new}}(\Gamma_0(11))$ and $\gamma_{11} = \bigl(\begin{smallmatrix} 23 & 5 \\ 55 & 12 \end{smallmatrix}\bigr) \in \Gamma_1(11)$, the normalized periods $2\pi i\,11^k \int_0^{5/12} f_{11}(11^k \tau)\,d\tau$ across all $k \in \mathbb{Z}$ assume only the three nonzero values $-\frac{5}{2}\Omega_{11}^+ \pm i\Omega_{11}^-$ ($k \ge 0$) and $\frac{13}{10}\Omega_{11}^+ + i\Omega_{11}^-$ ($k < 0$). Every definition, lemma, and theorem is formally verified in Lean 4 without unproved assumptions.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+\subsection{Problem Statement and Background}
+
+Let $\mathcal{H} = \{\tau \in \mathbb{C} : \mathrm{Im}(\tau) > 0\}$ be the complex upper half-plane, equipped with the fractional linear action $\gamma \tau = (a\tau + b)/(c\tau + d)$ of $\mathrm{SL}_2(\mathbb{Z})$ and the weight-$2$ slash operator $(f \vert_2 \gamma)(\tau) = (c\tau + d)^{-2} f(\gamma \tau)$. For an integer $N \ge 1$, recall the congruence subgroups
+\[
+\begin{aligned}
+\Gamma_0(N) &= \bigl\{g \in \mathrm{SL}_2(\mathbb{Z}) : g_{2,1} \equiv 0 \pmod{N}\bigr\}, \\
+\Gamma_1(N) &= \bigl\{g \in \Gamma_0(N) : g_{1,1} \equiv g_{2,2} \equiv 1 \pmod{N}\bigr\}.
+\end{aligned}
+\]
+Given a holomorphic weight-$2$ cusp form $f \in S_2(\Gamma_0(N), \chi) \subset S_2(\Gamma_1(N))$ with Dirichlet Nebentypus character $\chi$ modulo $N$, a rational cusp $r \in \mathbb{Q}$, a prime $p$, and an integer $k \in \mathbb{Z}$, consider the period integral
+\[
+\begin{aligned}
+I_f(p, k; r) := \int_0^r f(p^k \tau)\,d\tau &= \int_0^{\infty} i\bigl(f(i p^k y) - f(p^k(r + i y))\bigr)\,dy \\
+&= \lim_{\varepsilon \to 0^+} \int_0^r f\bigl(p^k(x + i\varepsilon)\bigr)\,dx.
+\end{aligned}
+\]
+For $k \ge 1$, the rescaled function $f_k(\tau) = f(p^k \tau)$ lies in the old subspace $S_2^{\mathrm{old}}(\Gamma_0(p^k N), \chi)$ of Atkin--Lehner--Li theory \cite{AL78,DS05,Li75}; for $k \le -1$, it is similarly a cusp form on the conjugate subgroup $\bigl(\begin{smallmatrix} p^{\lvert k \rvert} & 0 \\ 0 & 1 \end{smallmatrix}\bigr) \Gamma_1(N) \bigl(\begin{smallmatrix} p^{-\lvert k \rvert} & 0 \\ 0 & 1 \end{smallmatrix}\bigr)$. Setting $P_f(r) := 2\pi i \int_0^r f(\tau)\,d\tau$, the real change of variables $u = p^k \tau$ yields the exact scaling relation
+\[
+2\pi i\,p^k I_f(p, k; r) = P_f(p^k r) \qquad (k \in \mathbb{Z},\; r \in \mathbb{Q}),
+\]
+so the vanishing of $I_f(p, k; r)$ is equivalent to the vanishing of the normalized cusp period $P_f(p^k r)$ along the two-sided multiplicative $p$-power trajectory $\{p^k r : k \in \mathbb{Z}\} \subset \mathbb{Q}$.
+
+Let $K = \mathbb{Q}(\sqrt{-3})$ with ring of integers $\mathcal{O}_K = \mathbb{Z}[\omega]$, where $\omega = (-1 + i\sqrt{3})/2$ satisfies $\omega^2 + \omega + 1 = 0$, field norm $N_{K/\mathbb{Q}}(a + b\omega) = a^2 - ab + b^2$, and six-element unit group $\mathcal{O}_K^{\times} = \{\pm 1, \pm \omega, \pm \omega^2\}$. Let $p$ be a rational prime splitting in $K$ (equivalently, $p \equiv 1 \pmod{3}$), write $(p) = (\varpi)(\overline{\varpi})$ with $\varpi \in \mathcal{O}_K$ of norm $N_{K/\mathbb{Q}}(\varpi) = p$, and consider the cubic-twist elliptic curve
+\[
+E_{\varpi} : y^2 = x^3 + \frac{\varpi^2}{4}
+\]
+defined over $K$, which has $j$-invariant $0$ and complex multiplication by $\mathcal{O}_K$ \cite{IR90,Sil94,Sil09}. By the theory of Deuring, Hecke, and Shimura \cite{DS05,Shi77,Sil94}, the algebraic Hecke character (Grossencharakter) $\psi$ of $K$ of infinity type $(1, 0)$ attached to $E_{\varpi}$ produces a normalized weight-$2$ Hecke theta newform
+\[
+\begin{aligned}
+f_{\psi}(\tau) &= \sum_{\mathfrak{a} \subset \mathcal{O}_K} \psi(\mathfrak{a})\,q^{N(\mathfrak{a})} \\
+&= \frac{1}{6} \sum_{\alpha \in \mathcal{O}_K \setminus \{0\}} \psi(\alpha)\,e^{2\pi i N_{K/\mathbb{Q}}(\alpha)\tau} \\
+&\in S_2^{\mathrm{new}}(\Gamma_0(N), \chi) \subset S_2(\Gamma_1(N)),
+\end{aligned}
+\]
+where $N = \lvert D_K \rvert N(\mathfrak{f}_{\psi}) = 3 N(\mathfrak{f}_{\psi})$ is the modular level determined by the exact conductor $\mathfrak{f}_{\psi}$ of $\psi$ and $\chi(d) = \psi((d))/d$ (for $\gcd(d, N) = 1$, twisted by the quadratic character $(\frac{-3}{d})$ of $K/\mathbb{Q}$) is a Dirichlet character modulo $N$ of exact multiplicative order $3$.
+
+On June 10, 2025 (edited June 11, 2025), yhb posed MathOverflow Question 495980 \cite{yhb25}: given $K = \mathbb{Q}(\sqrt{-3})$, a rational prime $p$ splitting in $K$ with factor $\varpi$, the CM elliptic curve $E_{\varpi} : y^2 = x^3 + \varpi^2/4$ with Hecke character $\psi$, and the associated weight-$2$ Hecke theta newform $f$ on $\Gamma_1(N)$ with cubic Nebentypus on $\Gamma_0(N)$, does there exist for every $\gamma \in \Gamma_1(N)$ an integer $k \in \mathbb{Z}$ such that
+\[
+\int_0^{\gamma 0} f(p^k \tau)\,d\tau = 0,
+\]
+and does the analogous statement hold for general weight-$2$ newforms.
+
+Periods of weight-$2$ newforms between rational cusps lie at the foundation of the arithmetic of modular curves and elliptic curves. Manin \cite{Man72} showed that the modular symbols $\{r_1, r_2\}_f = 2\pi i \int_{r_1}^{r_2} f(\tau)\,d\tau$ belong to a finitely generated period lattice and are algebraically computable via continued-fraction convergents and the finite presentation of $\Gamma_0(N) \backslash \mathrm{SL}_2(\mathbb{Z})$. Mazur and Swinnerton-Dyer \cite{MSD74} connected modular symbols and winding elements to Weil parametrizations and $p$-adic $L$-functions; Mazur \cite{Maz77} introduced the Eisenstein ideal and analyzed congruence obstructions for cusp periods, including the $5$-adic congruence on $X_0(11)$; Shimura \cite{Shi77} established algebraicity ratios of CM and non-CM modular periods; Stevens \cite{Ste82} analyzed cusp-period integrality and Eisenstein-series periods across congruence subgroups; Gross and Zagier \cite{GZ86} linked modular and Heegner periods to central $L$-values on modular curves; Ash, Ginzburg, and Rallis \cite{AGR93} constructed families of vanishing automorphic periods over modular symbols; Merel \cite{Mer94} gave universal Heilbronn-matrix descriptions of Hecke operators on Manin symbols; and Cremona \cite{Cre97} developed the systematic modular-symbol calculus for weight-$2$ newforms. Despite this extensive theory, the specific orbit-vanishing problem posed by yhb in \cite{yhb25}---asking whether every $\Gamma_1(N)$-translate $\gamma 0 = b/d$ encounters a zero of the modular symbol $r \mapsto P_f(r)$ somewhere along its two-sided prime-power orbit $\{p^k b/d : k \in \mathbb{Z}\}$---requires controlling both positive exponents $k \ge 0$ (multiplicative cosets of $\langle p \rangle$ modulo $\lvert d \rvert$) and arbitrarily negative exponents $k \to -\infty$ (cusps of unbounded $p$-power denominator $p^{\lvert k \rvert} \lvert d \rvert$).
+
+\subsection{Summary of Main Results}
+
+We give a complete, unconditional, and self-contained negative resolution of both parts of Question 495980 \cite{yhb25}, while simultaneously explaining why extensive computational experiments over matrices $\gamma = \bigl(\begin{smallmatrix} a & b \\ c & d \end{smallmatrix}\bigr) \in \Gamma_1(N)$ with moderate bottom-right entry $d$ never encounter a counterexample.
+
+Our first result is an elementary universal vanishing mechanism valid for all weight-$2$ cusp forms and all levels $N \ge 2$.
+
+\begin{theorem}[Analytic equivalence and universal positive vanishing law]
+Let $N \ge 2$, let $\chi$ be a Dirichlet character modulo $N$, and let $f \in S_2(\Gamma_0(N), \chi)$.
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2.2em]
+\item For every integer $p \ge 1$, every $k \in \mathbb{Z}$, and every $r \in \mathbb{Q}$, the vertical-geodesic integrand $y \mapsto i(f(i p^k y) - f(p^k(r + i y)))$ is Lebesgue integrable on $(0, \infty)$, the horizontal upper-half-plane integrals $\int_0^r f(p^k(x + i\varepsilon))\,dx$ converge to $I_f(p, k; r)$ as $\varepsilon \to 0^+$, and $2\pi i\,p^k I_f(p, k; r) = P_f(p^k r)$.
+\item For every prime $p$ and every $\gamma = \bigl(\begin{smallmatrix} a & b \\ c & d \end{smallmatrix}\bigr) \in \Gamma_1(N)$, if $b = p^e b_0$ with $e, j \in \mathbb{N}$, $b_0 \in \mathbb{Z}$, and $p^j b_0 \equiv 1 \pmod{d}$, then $I_f(p, j - e; \gamma 0) = 0$. In particular, whenever $p$ generates $(\mathbb{Z}/\lvert d \rvert\mathbb{Z})^{\times}$ (or $b = 0$, or $d = 1$), there always exists $k \in \mathbb{Z}$ with $I_f(p, k; \gamma 0) = 0$.
+\end{enumerate}
+\end{theorem}
+
+The mechanism behind Theorem 1.1(2) is concise: at $k = j - e$, the rescaled cusp $p^k \gamma 0 = p^j b_0 / d$ differs by an integer from $1/d$; by $1$-periodicity $P_f(p^k \gamma 0) = P_f(1/d)$; and because $d \equiv 1 \pmod{N}$, the matrix $\gamma_d = \bigl(\begin{smallmatrix} 1 & 0 \\ d - 1 & 1 \end{smallmatrix}\bigr)$ lies in $\Gamma_1(N)$ and carries the geodesic from $0$ to $1$ onto the geodesic from $0$ to $1/d$, giving $P_f(1/d) = P_f(1) = P_f(0) = 0$. Thus any counterexample must have $\gcd(b_0, d) = 1$ lying outside the cyclic subgroup $\langle p \rangle \subset (\mathbb{Z}/\lvert d \rvert\mathbb{Z})^{\times}$, and in addition every single element of the coset $\langle p \rangle b_0 \bmod \lvert d \rvert$---as well as every negative-exponent translate $p^{-m} b_0 / d$ ($m \ge 1$)---must have nonzero period.
+
+Our second main result constructs and certifies, from first principles, the entire arithmetic and analytic package for the smallest split prime $p = 7$ in $K = \mathbb{Q}(\sqrt{-3})$. Here $(7) = (\varpi)(\overline{\varpi})$ with $\varpi = 1 + 3\omega$ and $\overline{\varpi} = -2 - 3\omega$. Define the primitive even cubic Dirichlet character $\varepsilon_7$ of conductor $7$ by $\varepsilon_7(u) = 0$ for $7 \mid u$, $\varepsilon_7(u) = 1$ for $u \equiv \pm 1 \pmod{7}$, $\varepsilon_7(u) = \omega$ for $u \equiv \pm 2 \pmod{7}$, and $\varepsilon_7(u) = \omega^2$ for $u \equiv \pm 3 \pmod{7}$ (so $\varepsilon_7(u) = \overline{(u/\varpi)_3}$, induced to modulus $189$ when needed). For $\alpha \in \mathcal{O}_K$, set $\psi(\alpha) = 0$ if $(1 - \omega) \mid \alpha$ or $\varpi \mid \alpha$, and otherwise choose the unique unit $u \in \mathcal{O}_K^{\times}$ with $u\alpha = A + B\omega$ satisfying $A \equiv 1 \pmod{3}$ and $B \equiv 0 \pmod{3}$, and define
+\[
+\psi(\alpha) := \varepsilon_7(A + 2B)\,(A + B\omega) \in \mathbb{Z}[\omega].
+\]
+Define $\overline{\psi}(\alpha) := \overline{\psi(\overline{\alpha})}$ for the conjugate factor $\overline{\varpi} = -2 - 3\omega$.
+
+\begin{theorem}[Exact conductor, Frobenius trace, exact level-$189$ newform, and nonvanishing period]
+With $p = 7$, $\varpi = 1 + 3\omega$, $\varepsilon_7$, and $\psi$ as above:
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2.2em]
+\item The map $\psi : \mathcal{O}_K \to \mathbb{C}$ is the algebraic Hecke character of exact conductor $\mathfrak{f}_{\psi} = (3\varpi) = (3 + 9\omega)$ (of norm $63$) attached to $E_{\varpi} : y^2 = x^3 + \varpi^2/4$. On the isomorphic global integral model $\mathcal{E}_{\varpi} : y^2 + \varpi y = x^3$ (obtained via $y \mapsto y + \varpi/2$, with discriminant $\Delta = -27\varpi^4$), every prime ideal $\mathfrak{q} = (\pi) \nmid 3\varpi$ (including the inert prime $(2)$ of norm $4$) satisfies
+\[
+\#\mathcal{E}_{\varpi}\bigl(\mathcal{O}_K / (\pi)\bigr) = N_{K/\mathbb{Q}}(\pi) + 1 - \bigl(\psi(\pi) + \overline{\psi(\pi)}\bigr),
+\]
+and at every prime $(\pi) \nmid 6\varpi$ the same identity holds for the model $4y^2 \equiv 4x^3 + \varpi^2 \pmod{\pi}$.
+\item The Hecke theta series $f_{\psi}(\tau) = \sum_{n \ge 1} a_n e^{2\pi i n \tau}$ with $a_n = \frac{1}{6}\sum_{N_{K/\mathbb{Q}}(\alpha) = n} \psi(\alpha)$ is a normalized weight-$2$ newform in $S_2^{\mathrm{new}}(\Gamma_0(189), \varepsilon_7)$ of exact minimal level $N = 189 = 27 \cdot 7$ with cubic Nebentypus $\varepsilon_7$ (in the sense that no normalized Hecke eigenform of any proper divisor level $M \mid 189$, $M < 189$, agrees with $a_n$ for all $\gcd(n, 189) = 1$). It satisfies $a_n = 0$ for all $n \not\equiv 1 \pmod{3}$, $a_1 = 1$, $a_2 = 0$, $a_7 = -2 - 3\omega$, the translation identity $f_{\psi}(\tau + 1/3) = \omega f_{\psi}(\tau)$, and the $\Gamma_0(63)$ slash identity $(f_{\psi} \vert_2 \bigl(\begin{smallmatrix} 1 & 0 \\ 63 & 1 \end{smallmatrix}\bigr))(\tau) = \omega^2 f_{\psi}(\tau)$.
+\item The conjugate character $\overline{\psi}$ has exact conductor $(3\overline{\varpi}) = (-6 - 9\omega)$ attached to $E_{\overline{\varpi}} : y^2 = x^3 + \overline{\varpi}^2/4$, and its Hecke theta series $f_{\overline{\psi}}(\tau) = \sum_{n \ge 1} \overline{a_n} e^{2\pi i n \tau}$ belongs to $S_2^{\mathrm{new}}(\Gamma_0(189), \overline{\varepsilon_7})$ of exact minimal level $189$.
+\item The fundamental CM period
+\[
+\Omega := (1 + 2\omega) \cdot 2\pi i \int_0^{\infty} i f_{\psi}(i y)\,dy = -i\sqrt{3}\,L(f_{\psi}, 1)
+\]
+is nonzero (numerically $\Omega \approx -0.9826228021 - 1.9821843400\,i$, $\lvert \Omega \rvert \approx 2.2123748165$).
+\end{enumerate}
+\end{theorem}
+
+Our third main result computes all $\varepsilon_7$-twisted Manin symbols of $f_{\psi}$ in closed form, establishes a universal $3$-adic Eisenstein congruence ruling out all negative exponents $k < -v_7(b)$, and yields the complete exact criterion for oldform period vanishing.
+
+\begin{theorem}[Twisted Manin table, $3$-adic Eisenstein obstruction, and finite-orbit criterion]
+Let $f_{\psi} \in S_2^{\mathrm{new}}(\Gamma_0(189), \varepsilon_7)$ and $\Omega \ne 0$ be as in Theorem 1.2.
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2.2em]
+\item For every $g = \bigl(\begin{smallmatrix} a & b \\ c & d \end{smallmatrix}\bigr) \in \mathrm{SL}_2(\mathbb{Z})$, the normalized modular symbol $\xi(g) := 2\pi i \int_{g(0)}^{g(i\infty)} f_{\psi}(\tau)\,d\tau$ satisfies $3\xi(g) = M_{189}(c, d)\,\Omega$, where $M_{189}(c, d) \in \mathbb{Z}[\omega]$ takes values in the $13$-element set $\{0, \pm(1 + 2\omega), \pm(2 + \omega), \pm(1 - \omega), \pm 3, \pm 3\omega, \pm 3\omega^2\}$, is completely determined on the $96$-element Atkin--Lehner--twist quotient $(\mathbb{P}^1(\mathbb{Z}/27\mathbb{Z})/C_3) \times \mathbb{P}^1(\mathbb{Z}/7\mathbb{Z})$ by the Manin $S$ and $U$ relations, the $T_2 = 0$ Heilbronn relation, and the single relation $\xi(3, 1) = (1 - \omega)\xi(0, 1)$, and obeys the $3$-adic Eisenstein coboundary
+\[
+M_{189}(c, d) \equiv (-1 - 2\omega)\bigl(\mathbf{1}_{7 \mid c} - \mathbf{1}_{7 \mid d}\bigr) \pmod{3\mathbb{Z}[\omega]}.
+\]
+\item For every rational number $r = u/v \in \mathbb{Q}$ in lowest terms ($v \ge 1$, $\gcd(u, v) = 1$), if $7 \nmid v$ then $P_{f_{\psi}}(r) \in \mathbb{Z}[\omega]\Omega$, whereas if $7 \mid v$ then
+\[
+\frac{P_{f_{\psi}}(r)}{\Omega} \in \frac{-1 - 2\omega}{3} + \mathbb{Z}[\omega],
+\]
+and in particular $P_{f_{\psi}}(r) \ne 0$.
+\item For every $\gamma = \bigl(\begin{smallmatrix} a & b \\ c & d \end{smallmatrix}\bigr) \in \Gamma_1(189)$ with $b \ne 0$, letting $e = v_7(b) \ge 0$ and $b = 7^e b_0$, one has $I_{f_{\psi}}(7, k; \gamma 0) \ne 0$ for every integer $k < -e$, and there exists $k \in \mathbb{Z}$ with $I_{f_{\psi}}(7, k; \gamma 0) = 0$ if and only if there exists $0 \le j < \mathrm{ord}_{\lvert d \rvert}(7)$ (in particular $0 \le j < \lvert d \rvert$) with $P_{f_{\psi}}(7^j b_0 / d) = 0$.
+\end{enumerate}
+\end{theorem}
+
+Our fourth main result delivers the sharp minimal counterexamples for $f_{\psi}$ (both for $d > 0$ and for $\lvert d \rvert$, together with an infinite family of distinct cusps and the conjugate split factor $\overline{\varpi}$), proves exhaustive vanishing below both thresholds, and refutes the general weight-$2$ newform question at the smallest cusp-form level $N = p = 11$.
+
+\begin{theorem}[Negative resolution of Question 495980, sharp thresholds, and level-$11$ disproof]\leavevmode
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2.2em]
+\item (Minimal positive-denominator CM counterexample, infinite family, and conjugate factor.) The matrix
+\[
+\gamma_{\min}^+ = \begin{pmatrix} 190 & 51 \\ 7749 & 2080 \end{pmatrix} \in \Gamma_1(189), \qquad \gamma_{\min}^+ 0 = \frac{51}{2080},
+\]
+satisfies $I_{f_{\psi}}(7, k; 51/2080) \ne 0$ for every $k \in \mathbb{Z}$: for $k \ge 0$, $P_{f_{\psi}}(7^k \cdot 51/2080)/\Omega$ cycles with period $\mathrm{ord}_{2080}(7) = 12$ through twelve nonzero elements of $\mathbb{Z}[\omega]$ (Table 2), and for $k < 0$ it lies in $\frac{-1-2\omega}{3} + \mathbb{Z}[\omega]$. More generally, for every $m \in \mathbb{Z}$, the matrix $T^m \gamma_{\min}^+ = \bigl(\begin{smallmatrix} 190 + 7749 m & 51 + 2080 m \\ 7749 & 2080 \end{smallmatrix}\bigr) \in \Gamma_1(189)$ has distinct cusp $m + 51/2080$ and satisfies $I_{f_{\psi}}(7, k; m + 51/2080) \ne 0$ for all $k \in \mathbb{Z}$. For the second split factor $\overline{\varpi} = -2 - 3\omega$, the matrix $\gamma_{\min}^- = \bigl(\begin{smallmatrix} 190 & -51 \\ -7749 & 2080 \end{smallmatrix}\bigr) \in \Gamma_1(189)$ satisfies $I_{f_{\overline{\psi}}}(7, k; -51/2080) \ne 0$ for all $k \in \mathbb{Z}$.
+\item (Absolute minimal-$\lvert d \rvert$ counterexample and sharp optimality.) The matrix
+\[
+\gamma_{\min}^{\mathrm{abs}} = \begin{pmatrix} 11152 & 121 \\ -156681 & -1700 \end{pmatrix} \in \Gamma_1(189), \quad \gamma_{\min}^{\mathrm{abs}} 0 = -121/1700,
+\]
+satisfies $I_{f_{\psi}}(7, k; -121/1700) \ne 0$ for every $k \in \mathbb{Z}$, with $P_{f_{\psi}}(-7^k \cdot 121/1700)/\Omega$ cycling with period $\mathrm{ord}_{1700}(7) = 16$ through sixteen nonzero elements of $\mathbb{Z}[\omega]$ for $k \ge 0$ (Table 3). Both thresholds $\lvert d \rvert = 1700$ and $d = 2080$ are sharp: for every $\gamma = \bigl(\begin{smallmatrix} a & b \\ c & d \end{smallmatrix}\bigr) \in \Gamma_1(189)$ satisfying either $\lvert d \rvert < 1700$ or $0 < d < 2080$, there exists $k \in \mathbb{Z}$ such that $I_{f_{\psi}}(7, k; \gamma 0) = 0$.
+\item (General weight-$2$ newform counterexample at level $11$.) Let $\eta(\tau) = e^{\pi i \tau/12} \prod_{n \ge 1} (1 - e^{2\pi i n \tau})$ and $f_{11}(\tau) = \eta(\tau)^2 \eta(11\tau)^2 \in S_2^{\mathrm{new}}(\Gamma_0(11))$, with strictly positive fundamental periods $\Omega_{11}^+ = 5 L(f_{11}, 1) > 0$ and $\Omega_{11}^- = \mathrm{Im}\,P_{f_{11}}(1/3) > 0$. For
+\[
+\gamma_{11} = \begin{pmatrix} 23 & 5 \\ 55 & 12 \end{pmatrix} \in \Gamma_1(11), \qquad \gamma_{11} 0 = \frac{5}{12},
+\]
+one has for every integer $k \in \mathbb{Z}$ the exact formula
+\[
+\begin{aligned}
+2\pi i\,11^k \int_0^{5/12} f_{11}(11^k \tau)\,d\tau &= P_{f_{11}}\left(\frac{5 \cdot 11^k}{12}\right) \\
+&= \begin{cases} -\frac{5}{2}\Omega_{11}^+ + (-1)^k i\Omega_{11}^-, & k \ge 0, \\ \frac{13}{10}\Omega_{11}^+ + i\Omega_{11}^-, & k < 0. \end{cases}
+\end{aligned}
+\]
+In particular, $\int_0^{\gamma_{11} 0} f_{11}(11^k \tau)\,d\tau \ne 0$ for every $k \in \mathbb{Z}$.
+\end{enumerate}
+\end{theorem}
+
+\subsection{Organization of the Paper}
+
+Section 2 develops the arithmetic of $\mathcal{O}_K = \mathbb{Z}[\omega]$, the Hecke character $\psi$ of exact conductor $(3\varpi)$, the Jacobi-sum and Eisenstein cubic-reciprocity proof of the Frobenius trace identity on $\mathcal{E}_{\varpi}$ and $E_{\varpi}$ across all good primes, and the Hecke multiplicativity of the theta coefficients $a_n$ (Theorem 1.2(1, 3)). Section 3 establishes two-dimensional shifted Eisenstein theta modularity, all-cusp exponential decay, the Atkin--Lehner involution $W_{189}$, the $\Gamma_0(63)$ cubic twist symmetry, the exact-level-$189$ newform theorem, and the quantitative nonvanishing $\Omega \ne 0$ (Theorem 1.2(2--4)). Section 4 proves the analytic contour equivalence and universal positive vanishing law (Theorem 1.1), computes all $288$ $\varepsilon_7$-twisted Manin symbols via the $96$-element quotient, and establishes the $3$-adic Eisenstein coboundary and finite-orbit criterion (Theorem 1.3). Section 5 proves the CM counterexamples at $d = 2080$ and $d = -1700$, the infinite $T^m$-family, the conjugate split-factor disproof, and the exhaustive small-$\lvert d \rvert$ optimality theorem (Theorem 1.4(1--2)), explaining in detail the combination of primitive-root density, the $\pm 1/d$ vanishing law, and sporadic zero symbols that accounts for empirical vanishing at small $\lvert d \rvert$. Section 6 proves the modularity, exact level, period positivity, $X_0(11)$ Manin table, and exact three-value oldform period theorem for $f_{11}$ (Theorem 1.4(3)). Section 7 summarizes the Lean 4 formalization and records the exact declaration anchors.
+
+\section{The CM Curve \texorpdfstring{$E_{\varpi}$}{E\_varpi}, Its Hecke Character, and Eisenstein Cubic Reciprocity}
+
+\subsection{Euclidean Arithmetic of \texorpdfstring{$\mathbb{Z}[\omega]$}{Z[omega]} and the Character \texorpdfstring{$\psi$}{psi}}
+
+Represent elements of $\mathcal{O}_K = \mathbb{Z}[\omega]$ in the integral basis $(1, \omega)$ as pairs $(a, b) \in \mathbb{Z}^2$ corresponding to $\alpha = a + b\omega \in \mathbb{C}$, with multiplication $(a, b)(c, d) = (ac - bd, ad + bc - bd)$, Galois conjugation $\overline{(a, b)} = (a - b, -b)$, and norm
+\[
+N(\alpha) = \alpha \overline{\alpha} = a^2 - ab + b^2 = \frac{(2a - b)^2 + 3b^2}{4} \ge 0.
+\]
+The norm is multiplicative, positive definite on $\mathcal{O}_K \setminus \{0\}$, and satisfies $3a^2 \le 4 N(\alpha)$ and $3b^2 \le 4 N(\alpha)$; in particular, every $\alpha \in \mathcal{O}_K$ of norm $n \ge 1$ lies in the finite box $[-n, n]^2$ (for $n = 1$ since $3a^2 \le 4$ forces $\lvert a \rvert \le 1$, and for $n \ge 2$ since $4n < 3n^2$). For any $\alpha, \beta \in \mathcal{O}_K$ with $\beta \ne 0$, rounding the two rational coordinates of $\alpha \overline{\beta} / N(\beta)$ to nearest integers $q_1, q_2 \in \mathbb{Z}$ gives error coordinates $\lvert \delta_1 \rvert, \lvert \delta_2 \rvert \le 1/2$, whence $\delta_1^2 - \delta_1 \delta_2 + \delta_2^2 \le \frac{1}{4} + \frac{1}{4} + \frac{1}{4} = \frac{3}{4} < 1$ and $N(\alpha - (q_1 + q_2 \omega)\beta) \le \frac{3}{4} N(\beta) < N(\beta)$. Thus $\mathcal{O}_K$ is a norm-Euclidean principal ideal domain and unique factorization domain. Solving $(2a - b)^2 + 3b^2 = 4$ yields the exact unit group
+\[
+\mathcal{O}_K^{\times} = \bigl\{(1, 0),\, (-1, 0),\, (0, 1),\, (0, -1),\, (-1, -1),\, (1, 1)\bigr\} = \{1, -1, \omega, -\omega, \omega^2, -\omega^2\}.
+\]
+The rational primes factor in $\mathcal{O}_K$ into three familiar classes \cite[Chapter 9]{IR90}: the ramified prime $3 = -\omega^2 (1 - \omega)^2$ with $\lambda := 1 - \omega = (1, -1)$ of norm $3$; the inert primes $q \equiv 2 \pmod{3}$, which remain prime in $\mathcal{O}_K$ with $N(q) = q^2$; and the split primes $q \equiv 1 \pmod{3}$, which factor as $q = \pi \overline{\pi}$ into non-associate Eisenstein primes of norm $q$.
+
+The smallest prime $p \equiv 1 \pmod{3}$ is $p = 7$, which splits as $7 = \varpi \overline{\varpi}$ with
+\[
+\varpi := 1 + 3\omega = (1, 3), \qquad \overline{\varpi} := -2 - 3\omega = (-2, -3), \qquad N(\varpi) = 1 - 3 + 9 = 7.
+\]
+Observe the residue homomorphisms modulo $\lambda = 1 - \omega$ and modulo $\varpi = 1 + 3\omega$:
+
+\begin{lemma}[Local congruences and primary associates]\leavevmode
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2.2em]
+\item An element $\alpha = a + b\omega \in \mathcal{O}_K$ satisfies $\lambda \mid \alpha$ if and only if $a + b \equiv 0 \pmod{3}$, and satisfies $\varpi \mid \alpha$ if and only if $a + 2b \equiv 0 \pmod{7}$. Moreover, $\alpha \mapsto a + 2b \bmod 7$ induces a ring isomorphism $\mathcal{O}_K / (\varpi) \xrightarrow{\sim} \mathbb{F}_7$ sending $\omega$ to $2$.
+\item Every $\alpha \in \mathcal{O}_K$ with $\lambda \nmid \alpha$ has a unique unit associate $u\alpha = A + B\omega$ ($u \in \mathcal{O}_K^{\times}$) satisfying $A \equiv 1 \pmod{3}$ and $B \equiv 0 \pmod{3}$ (equivalently, $u\alpha \equiv 1 \pmod{3\mathcal{O}_K}$). This primary normalization is multiplicative: if $u_1 \alpha_1 \equiv 1$ and $u_2 \alpha_2 \equiv 1 \pmod{3\mathcal{O}_K}$, then $(u_1 u_2)(\alpha_1 \alpha_2) \equiv 1 \pmod{3\mathcal{O}_K}$.
+\item The primitive cubic Dirichlet character $\varepsilon_7 : \mathbb{Z} \to \mathbb{Z}[\omega]$ satisfies $\varepsilon_7(m) \equiv m^2 \pmod{\overline{\varpi}}$ and $\overline{\varepsilon_7(m)} \equiv m^2 \pmod{\varpi}$ for all $m \in \mathbb{Z}$; in particular, $\varepsilon_7(a + 2b) = \overline{((a + b\omega) / \varpi)_3}$ is completely multiplicative on $\mathcal{O}_K$ and takes the value $1$ on $-1$, the value $\omega$ on $\omega \equiv 2 \pmod{\varpi}$, and the value $\omega^2$ on $\omega^2 \equiv 4 \pmod{\varpi}$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+For (1), $\lambda(c + d\omega) = (c + d) + (2d - c)\omega$ has coordinate sum $3d \equiv 0 \pmod{3}$; conversely, if $a + b = 3k$, then $a + b\omega = (a - 3k) + 3k + b\omega = \lambda(k + (k - b)\omega)$ after noting $a + b\omega = (a + b) + b(\omega - 1) = -\omega^2 \lambda^2 k - b\lambda$. Similarly, $1 + 3 \cdot 2 = 7$, so $a + b\omega = (a + 2b) + b(\omega - 2)$ with $\varpi(-2 + \omega) = -2 - 3 + (1 - 6 + 3)\omega$: explicitly, $\omega - 2 = (-2, 1)$ has norm $4 + 2 + 1 = 7$ and equals $-\omega^2 \varpi$ since $(1, 1)(1, 3) = (-2, 1)$. Thus $\varpi \mid (a + b\omega)$ if and only if $\varpi \mid (a + 2b)$, which holds if and only if $7 \mid (a + 2b)$ because $N(\varpi) = 7$ is prime. Multiplicativity of $\alpha \mapsto a + 2b \bmod 7$ follows since $2^2 + 2 + 1 = 7 \equiv 0 \pmod{7}$.
+
+For (2), the quotient $(\mathcal{O}_K / 3\mathcal{O}_K)^{\times}$ has order $9 - 3 = 6$, consisting of the six residue classes $(a, b) \bmod 3$ with $a + b \not\equiv 0 \pmod{3}$. The six units $\{\pm 1, \pm \omega, \pm \omega^2\}$ are pairwise incongruent modulo $3\mathcal{O}_K$, so multiplication by $\mathcal{O}_K^{\times}$ acts simply transitively on $(\mathcal{O}_K / 3\mathcal{O}_K)^{\times}$, transporting each $\alpha \notin \lambda\mathcal{O}_K$ to a unique associate congruent to $(1, 0)$ modulo $3$. Multiplicativity is immediate.
+
+For (3), in $\mathcal{O}_K / (\varpi) \cong \mathbb{F}_7$ one has $\omega \equiv 2$ and $\omega^2 \equiv 4$. Checking the primitive root $3 \bmod 7$ gives $3^{(7-1)/3} = 3^2 = 9 \equiv 2 \equiv \omega \pmod{\varpi}$, so $(3/\varpi)_3 = \omega$ and $\overline{(3/\varpi)_3} = \omega^2 = \varepsilon_7(3)$. Since $(-1)^2 = 1$ and $3$ generates $\mathbb{F}_7^{\times}$, one obtains $\varepsilon_7(3^r) = \omega^{2r} = \overline{(3^r/\varpi)_3}$ for all $r \ge 0$, whence $\varepsilon_7(2) = \varepsilon_7(3^2) = \omega^4 = \omega$ and $\varepsilon_7(4) = \omega^2$.
+\end{proof}
+
+\begin{proposition}[Algebraic properties and exact conductor of $\psi$]
+Set $\mathfrak{f}_{\psi} = (3\varpi) = (3 + 9\omega)$. The map $\psi : \mathcal{O}_K \to \mathbb{C}$ satisfies:
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2.2em]
+\item $\psi(1) = 1$, $\psi(\alpha \beta) = \psi(\alpha)\psi(\beta)$ for all $\alpha, \beta \in \mathcal{O}_K$, $\psi(u) = 1$ for all $u \in \mathcal{O}_K^{\times}$, and $\psi(\alpha) = 0$ whenever $\alpha$ is not coprime to $3\varpi$.
+\item $\psi(\alpha) = \alpha$ whenever $\alpha \equiv 1 \pmod{3\varpi}$.
+\item No proper divisor $\mathfrak{f}' \mid (3\varpi)$ has the property that $\psi(\alpha) = \alpha$ for all $\alpha \in \mathcal{O}_K$ coprime to $3\varpi$ with $\alpha \equiv 1 \pmod{\mathfrak{f}'}$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Statement (1) follows directly from Lemma 2.1: the prime divisors of $3\varpi = -\omega^2 \lambda^2 \varpi$ are $\lambda$ and $\varpi$, so $\alpha$ is coprime to $3\varpi$ if and only if $\lambda \nmid \alpha$ and $\varpi \nmid \alpha$. For coprime $\alpha, \beta$ with primary associates $u\alpha \equiv 1$ and $v\beta \equiv 1 \pmod{3}$, $(uv)(\alpha\beta) \equiv 1 \pmod{3}$ is the primary associate of $\alpha\beta$, and $\varepsilon_7$ is multiplicative on $\mathcal{O}_K / (\varpi) \cong \mathbb{F}_7$. For $u \in \mathcal{O}_K^{\times}$, the primary associate of $u$ is $u^{-1} u = 1$, so $\psi(u) = \varepsilon_7(1) \cdot 1 = 1$.
+
+For (2), if $\alpha = 1 + 3\varpi \gamma$, then $\alpha \equiv 1 \pmod{3}$ (so its unique primary associate is $\alpha$ itself, with $u = 1$) and $\alpha \equiv 1 \pmod{\varpi}$ (so $A + 2B \equiv 1 \pmod{7}$ and $\varepsilon_7(A + 2B) = 1$), yielding $\psi(\alpha) = \alpha$.
+
+For (3), the prime factorization $3\varpi = -\omega^2 \lambda^2 \varpi$ implies that every proper divisor $\mathfrak{f}' \mid 3\varpi$ divides one of the two maximal proper divisors $3 = -\omega^2 \lambda^2$ or $\lambda \varpi = (1, -1)(1, 3) = (4, 2)$. If $\mathfrak{f}' \mid 3$, choose $\alpha = 4 = 1 + 3$: then $\alpha$ is coprime to $3\varpi$, $\alpha \equiv 1 \pmod{\mathfrak{f}'}$, and $\psi(4) = 4\varepsilon_7(4) = 4\omega^2 \ne 4$. If $\mathfrak{f}' \mid \lambda \varpi$, choose $\alpha = 1 - \omega\lambda\varpi = (1, 0) + (0, -1)(4, 2) = (3, -2)$: then $3 + (-2) = 1 \not\equiv 0 \pmod{3}$ and $3 + 2(-2) = -1 \not\equiv 0 \pmod{7}$, so $\alpha$ is coprime to $3\varpi$ and $\alpha \equiv 1 \pmod{\mathfrak{f}'}$, while its unique primary associate is $\omega^2(3, -2) = (-5, -3) \equiv (1, 0) \pmod{3}$, giving $\psi(\alpha) = \varepsilon_7(-11)(-5 - 3\omega) = \varepsilon_7(3)\omega^2 \alpha = \omega^4 \alpha = \omega\alpha \ne \alpha$. Hence neither $3$ nor $\lambda\varpi$ is an admissible modulus, and $(3\varpi)$ is the exact conductor of $\psi$.
+\end{proof}
+
+\subsection{Jacobi Sums, Eisenstein Cubic Reciprocity, and Frobenius Traces}
+
+Under the $K$-isomorphism $(x, y) \mapsto (x, y + \varpi/2)$, the curve $E_{\varpi} : y^2 = x^3 + \varpi^2/4$ transforms into the global integral Weierstrass equation
+\[
+\mathcal{E}_{\varpi} : y^2 + \varpi y = x^3, \qquad \Delta(\mathcal{E}_{\varpi}) = -27\varpi^4.
+\]
+For every prime element $\pi \in \mathcal{O}_K$ not dividing $3\varpi$, the residue ring $k_{\pi} := \mathcal{O}_K / (\pi)$ is a finite field of cardinality $Q = N(\pi) \equiv 1 \pmod{3}$: if $\pi$ lies over a split prime $q \equiv 1 \pmod{3}$ ($q \ne 7$), then $Q = q$ and $k_{\pi} \cong \mathbb{F}_q$; if $\pi$ lies over an inert prime $q \equiv 2 \pmod{3}$ (including $q = 2$), then $Q = q^2$ and $k_{\pi} \cong \mathbb{F}_{q^2}$. Because $\Delta(\mathcal{E}_{\varpi}) \not\equiv 0 \pmod{\pi}$, $\mathcal{E}_{\varpi}$ has good reduction over $k_{\pi}$ at every $\pi \nmid 3\varpi$. Moreover, whenever $\pi \nmid 2$ (that is, $\pi \nmid 6\varpi$), $2$ is invertible in $k_{\pi}$ and the affine change of variables $(x, Y) = (x, y + \varpi/2)$ gives a bijection between $\{P \in k_{\pi}^2 : y^2 + \varpi y = x^3\}$ and $\{P \in k_{\pi}^2 : 4Y^2 = 4x^3 + \varpi^2\}$.
+
+For a primary Eisenstein prime $\pi_0 \equiv 1 \pmod{3}$ ($\pi_0 \nmid 3$), the three elements $\{1, \omega, \omega^2\}$ are pairwise distinct in $k_{\pi_0}^{\times}$ (since $(1 - \omega)(1 - \omega^2) = 3 \not\equiv 0 \pmod{\pi_0}$), so for every $\alpha \in \mathcal{O}_K$ with $\pi_0 \nmid \alpha$ there is a unique cubic residue character $\chi_{\pi_0}(\alpha) = (\alpha / \pi_0)_3 \in \{1, \omega, \omega^2\}$ determined by
+\[
+\alpha^{(Q - 1)/3} \equiv \chi_{\pi_0}(\alpha) \pmod{\pi_0}, \qquad Q = N(\pi_0),
+\]
+extended by $\chi_{\pi_0}(0) = 0$ \cite[Chapter 9, Proposition 9.3.3]{IR90}. Note that $\chi_{\pi_0}(-1) = 1$: when $Q$ is odd, $Q \equiv 1 \pmod{6}$ so $(Q - 1)/3$ is even; when $Q = 4$ ($\pi_0 = -2$), $-1 = 1$ in $\mathbb{F}_4$.
+
+\begin{proposition}[Jacobi-sum evaluation and Frobenius trace]
+Let $\pi_0 \in \mathcal{O}_K$ be a primary Eisenstein prime ($\pi_0 \equiv 1 \pmod{3}$) not dividing $3\varpi$; write $Q = N(\pi_0)$, and define the Jacobi sum $J(\chi_{\pi_0}, \chi_{\pi_0}) := \sum_{t \in k_{\pi_0}} \chi_{\pi_0}(t)\chi_{\pi_0}(1 - t) \in \mathbb{Z}[\omega]$.
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2.2em]
+\item The affine point count of $\mathcal{E}_{\varpi} : y^2 + \varpi y = x^3$ over $k_{\pi_0}$ equals
+\[
+\#\bigl\{(x, y) \in k_{\pi_0}^2 : y^2 + \varpi y = x^3\bigr\} = Q + 2\,\mathrm{Re}\left(\overline{\chi_{\pi_0}(\varpi)}\,J(\chi_{\pi_0}, \chi_{\pi_0})\right).
+\]
+\item One has $J(\chi_{\pi_0}, \chi_{\pi_0}) = -\pi_0$.
+\item (Eisenstein cubic reciprocity at $\varpi = 1 + 3\omega$.) Writing $\pi_0 = A + B\omega$ with $A \equiv 1 \pmod{3}$ and $B \equiv 0 \pmod{3}$, one has $\overline{\chi_{\pi_0}(\varpi)} = \varepsilon_7(A + 2B)$, and consequently
+\[
+\#\mathcal{E}_{\varpi}(k_{\pi_0}) = Q + 1 - \bigl(\psi(\pi_0) + \overline{\psi(\pi_0)}\bigr).
+\]
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(1) Since $k_{\pi_0}^{\times}$ is cyclic of order $Q - 1$ divisible by $3$, for every $u \in k_{\pi_0}$ the number of solutions $x \in k_{\pi_0}$ to $x^3 = u$ equals $1 + \chi_{\pi_0}(u) + \overline{\chi_{\pi_0}(u)}$. Summing over $y \in k_{\pi_0}$ and substituting $y = -\varpi t$ (valid since $\pi_0 \nmid \varpi$) yields
+\[
+\begin{aligned}
+\sum_{y \in k_{\pi_0}} \bigl(1 + 2\,\mathrm{Re}\,\chi_{\pi_0}(y^2 + \varpi y)\bigr) &= Q \\
+&\quad + 2\,\mathrm{Re}\Bigl(\chi_{\pi_0}(\varpi)^2 \sum_{t \in k_{\pi_0}} \chi_{\pi_0}(-t)\chi_{\pi_0}(1 - t)\Bigr).
+\end{aligned}
+\]
+Since $\chi_{\pi_0}(-1) = 1$ and $\chi_{\pi_0}(\varpi)^2 = \overline{\chi_{\pi_0}(\varpi)}$, statement (1) follows.
+
+(2) Write $\chi = \chi_{\pi_0}$ and $J = J(\chi, \chi) \in \mathbb{Z}[\omega]$. Let $\psi_0 : k_{\pi_0} \to \mathbb{C}^{\times}$ be the nontrivial additive character $\psi_0(z) = e^{2\pi i\,\mathrm{Tr}_{k_{\pi_0}/\mathbb{F}_q}(z)/q}$ (where $q$ is the rational prime below $\pi_0$), and form the cubic Gauss sum $G(\chi) = \sum_{z \in k_{\pi_0}^{\times}} \chi(z)\psi_0(z)$. Standard orthogonality gives $\lvert G(\chi) \rvert^2 = Q$ and $G(\chi)^2 = J \cdot G(\chi^2)$, whence $\lvert J \rvert^2 = N(J) = Q$ and $G(\chi)^3 = Q J$ (since $G(\chi) G(\chi^2) = \chi(-1) Q = Q$).
+
+To verify $J \equiv -1 \pmod{3\mathbb{Z}[\omega]}$, note that for $t \in k_{\pi_0} \setminus \{0, 1\}$, the two terms $t$ and $1 - t$ are equal only when $2t = 1$ (if $q \ne 2$), giving $\chi(1/4) = \overline{\chi(4)}$; more uniformly, in the algebraic integer ring $\mathbb{Z}[\omega, \zeta_q]$,
+\[
+Q J = G(\chi)^3 \equiv \sum_{z \in k_{\pi_0}^{\times}} \chi(z)^3 \psi_0(3z) = \sum_{z \in k_{\pi_0}^{\times}} \psi_0(3z) = -1 \pmod{3}
+\]
+because $3 \not\equiv 0$ in $k_{\pi_0}$, and $Q \equiv 1 \pmod{3}$, so $J \equiv -1 \pmod{3\mathbb{Z}[\omega]}$ (since $3\mathbb{Z}[\omega, \zeta_q] \cap \mathbb{Z}[\omega] = 3\mathbb{Z}[\omega]$). Next, reducing the definition of $J$ modulo $\pi_0$ gives
+\[
+\begin{aligned}
+J &\equiv \sum_{t \in k_{\pi_0}} t^{(Q - 1)/3} (1 - t)^{(Q - 1)/3} \\
+&= \sum_{j = 0}^{(Q - 1)/3} (-1)^j \binom{(Q - 1)/3}{j} \sum_{t \in k_{\pi_0}} t^{(Q - 1)/3 + j} = 0 \pmod{\pi_0},
+\end{aligned}
+\]
+because every exponent $m = (Q - 1)/3 + j$ satisfies $1 \le m \le 2(Q - 1)/3 < Q - 1$, so $\sum_{t \in k_{\pi_0}} t^m = 0$ in $k_{\pi_0}$. Thus $\pi_0 \mid J$. Since $N(J) = Q = N(\pi_0)$, $J = -u \pi_0$ for a unit $u \in \mathcal{O}_K^{\times}$; since both $-J$ and $\pi_0$ are congruent to $1$ modulo $3$, Lemma 2.1(2) forces $u = 1$ and $J = -\pi_0$. (When $q = 2$ and $\pi_0 = -2$, this directly yields $J = 2$.)
+
+(3) Observe that $\overline{\varpi} = -2 - 3\omega \equiv (1, 0) \pmod{3}$ is primary. Form the cubic Gauss sums at modulus $7$,
+\[
+\begin{aligned}
+g(\varepsilon_7) &:= \sum_{r = 1}^6 \varepsilon_7(r)\,\zeta_7^r, \\
+g(\overline{\varepsilon_7}) &:= \sum_{r = 1}^6 \overline{\varepsilon_7(r)}\,\zeta_7^r \qquad (\zeta_7 = e^{2\pi i / 7}).
+\end{aligned}
+\]
+A direct finite expansion verifies the exact algebraic identities $g(\varepsilon_7)^3 = -7\overline{\varpi}$, $g(\overline{\varepsilon_7})^3 = -7\varpi$, and $g(\varepsilon_7) g(\overline{\varepsilon_7}) = 7$ (since $\varepsilon_7(-1) = 1$). Now work in the quotient ring $R := \mathbb{Z}[\omega, \zeta_7] / \pi_0 \mathbb{Z}[\omega, \zeta_7]$ for any primary prime $\pi_0 \nmid 3\varpi$ of norm $Q = N(\pi_0)$.
+
+First suppose $\pi_0$ is inert, so $\pi_0 = -q$ for a rational prime $q \equiv 2 \pmod{3}$ and $Q = q^2$. In $R$ (which has characteristic $q$), the $q$-power Frobenius sends $\zeta_7 \mapsto \zeta_7^q$ and $\omega \mapsto \omega^2$, hence sends $\varepsilon_7(r)$ to $\overline{\varepsilon_7(r)}$. Therefore
+\[
+g(\varepsilon_7)^q \equiv \sum_{r = 1}^6 \overline{\varepsilon_7(r)}\,\zeta_7^{q r} = \varepsilon_7(q)\,g(\overline{\varepsilon_7}) \pmod{q}.
+\]
+Multiplying by $g(\varepsilon_7)$ and using $g(\varepsilon_7) g(\overline{\varepsilon_7}) = 7$ and $3 \mid (q + 1)$ gives $7\,\varepsilon_7(q) \equiv g(\varepsilon_7)^{q + 1} = (-7\overline{\varpi})^{(q + 1)/3} \pmod{q}$. For $q = 2$, $(q + 1)/3 = 1$ and $-1 \equiv 1 \pmod{2}$; for odd $q \equiv 2 \pmod{3}$, $(q + 1)/3$ is even so $(-1)^{(q + 1)/3} = 1$. Canceling $7 \not\equiv 0 \pmod{q}$ and using $7 = \varpi \overline{\varpi}$ and $\overline{\varpi} \equiv \varpi^q \pmod{q}$ yields
+\[
+\begin{aligned}
+\varepsilon_7(-q) = \varepsilon_7(q) &\equiv 7^{(q - 2)/3} \overline{\varpi}^{(q + 1)/3} = \varpi^{(q - 2)/3} \overline{\varpi}^{(2q - 1)/3} \\
+&\equiv \varpi^{2(q^2 - 1)/3} \equiv \overline{\chi_{\pi_0}(\varpi)} \pmod{\pi_0},
+\end{aligned}
+\]
+since $(q - 2)/3 + q(2q - 1)/3 = 2(q^2 - 1)/3$. Because $1, \omega, \omega^2$ are distinct modulo $\pi_0$, $\overline{\chi_{\pi_0}(\varpi)} = \varepsilon_7(-q) = \varepsilon_7(A + 2B)$.
+
+Next suppose $\pi_0 = A + B\omega$ splits a rational prime $q = \pi_0 \overline{\pi_0} \equiv 1 \pmod{3}$ ($q \ne 7$). Then $R$ has characteristic $q$ and $\omega^q = \omega$, so the $q$-power Frobenius fixes $\mathbb{Z}[\omega]$ and gives $g(\overline{\varepsilon_7})^q \equiv \varepsilon_7(q)\,g(\overline{\varepsilon_7}) \pmod{\pi_0}$. Since $g(\overline{\varepsilon_7})^q = (-7\varpi)^{(q - 1)/3} g(\overline{\varepsilon_7})$ and $(-1)^{(q - 1)/3} = 1$ (as $q \equiv 1 \pmod{6}$), multiplying by $g(\varepsilon_7)$ and canceling $7 \in R^{\times}$ yields $\chi_{\pi_0}(7)\chi_{\pi_0}(\varpi) = \varepsilon_7(q)$. Conversely, reducing $G(\chi_{\pi_0})^7$ modulo $\overline{\varpi}$ in $\mathbb{Z}[\omega, \zeta_q]$ and using part (2) ($G(\chi_{\pi_0})^3 = -q\pi_0$) together with $N(\overline{\varpi}) = 7$ gives
+\[
+\overline{\chi_{\pi_0}(7)}\,G(\chi_{\pi_0}) \equiv G(\chi_{\pi_0})^7 = q^2 \pi_0^2 G(\chi_{\pi_0}) \pmod{\overline{\varpi}},
+\]
+whence $\overline{\chi_{\pi_0}(7)} \equiv q^2 \pi_0^2 \pmod{\overline{\varpi}}$ after multiplying by $G(\overline{\chi_{\pi_0}})$ and canceling $q \not\equiv 0 \pmod{\overline{\varpi}}$. Multiplying by $\chi_{\pi_0}(7)\chi_{\pi_0}(\varpi) = \varepsilon_7(q) \equiv q^2 \pmod{\overline{\varpi}}$ (Lemma 2.1(3)) cancels $\chi_{\pi_0}(7)$ and gives $\chi_{\pi_0}(\varpi) \equiv q^4 \pi_0^2 = \pi_0^6 \overline{\pi_0}^4 \equiv \overline{\pi_0}^4 \pmod{\overline{\varpi}}$ (since $\pi_0^6 \equiv 1 \pmod{\overline{\varpi}}$). Applying Galois conjugation yields $\overline{\chi_{\pi_0}(\varpi)} \equiv \pi_0^4 \pmod{\varpi}$, so $\chi_{\pi_0}(\varpi) = \overline{\chi_{\pi_0}(\varpi)}^2 \equiv \pi_0^8 \equiv \pi_0^2 \equiv (A + 2B)^2 \equiv \overline{\varepsilon_7(A + 2B)} \pmod{\varpi}$ by Lemma 2.1(3), and hence $\overline{\chi_{\pi_0}(\varpi)} = \varepsilon_7(A + 2B)$.
+
+In both the inert and split cases, substituting (2) and $\overline{\chi_{\pi_0}(\varpi)} = \varepsilon_7(A + 2B)$ into (1) gives affine point count $Q - 2\,\mathrm{Re}(\varepsilon_7(A + 2B)\pi_0) = Q - (\psi(\pi_0) + \overline{\psi(\pi_0)})$. Adding the single projective point at infinity gives $\#\mathcal{E}_{\varpi}(k_{\pi_0}) = Q + 1 - (\psi(\pi_0) + \overline{\psi(\pi_0)})$. Since both sides are invariant under replacing $\pi_0$ by any unit associate $\pi$, Theorem 1.2(1) holds for all Eisenstein primes $\pi \nmid 3\varpi$.
+\end{proof}
+
+\begin{table}[htbp]
+\centering
+\caption{Prime-by-prime Frobenius data of $\mathcal{E}_{\varpi} : y^2 + \varpi y = x^3$ ($\varpi = 1 + 3\omega$) and Hecke eigenvalues of $f_{\psi} \in S_2^{\mathrm{new}}(\Gamma_0(189), \varepsilon_7)$ for all rational primes $q \le 43$.}\label{tab:t1}
+{\scriptsize\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}cccccccc@{}}
+\toprule
+$q$ & Splitting in $K$ & Primary $\pi_0$ & $\psi(\pi_0)$ & $\mathrm{Tr}\,\psi(\pi_0)$ & $\#\mathcal{E}_{\varpi}(k_{\pi_0})$ & $a_q$ & $a_{q^2}$ \\
+\midrule
+$2$ & inert ($Q = 4$) & $-2$ & $-2\omega$ & $+2$ & $3$ & $0$ & $-2\omega$ \\
+$3$ & ramified ($\lambda^2$) & --- & $0$ & --- & bad & $0$ & $0$ \\
+$5$ & inert ($Q = 25$) & $-5$ & $-5\omega$ & $+5$ & $21$ & $0$ & $-5\omega$ \\
+$7$ & split ($\varpi \overline{\varpi}$) & $-2 - 3\omega$ & $-2 - 3\omega$ & $-1$ & $9$ (at $\overline{\varpi}$) & $-2 - 3\omega$ & $-5 + 3\omega$ \\
+$11$ & inert ($Q = 121$) & $-11$ & $11 + 11\omega$ & $+11$ & $111$ & $0$ & $11 + 11\omega$ \\
+$13$ & split ($Q = 13$) & $1 - 3\omega$ & $3 + 4\omega$ & $+2$ & $12$ & $2$ & $-9$ \\
+$17$ & inert ($Q = 289$) & $-17$ & $17 + 17\omega$ & $+17$ & $273$ & $0$ & $17 + 17\omega$ \\
+$19$ & split ($Q = 19$) & $-5 - 3\omega$ & $2 + 5\omega$ & $-1$ & $21$ & $7 + 7\omega$ & $30\omega$ \\
+$23$ & inert ($Q = 529$) & $-23$ & $-23\omega$ & $+23$ & $507$ & $0$ & $-23\omega$ \\
+$29$ & inert ($Q = 841$) & $-29$ & $-29$ & $-58$ & $900$ & $0$ & $-29$ \\
+$31$ & split ($Q = 31$) & $-5 - 6\omega$ & $-1 + 5\omega$ & $-7$ & $39$ & $11\omega$ & $-90 - 90\omega$ \\
+$37$ & split ($Q = 37$) & $4 - 3\omega$ & $3 + 7\omega$ & $-1$ & $39$ & $10 + 10\omega$ & $63\omega$ \\
+$41$ & inert ($Q = 1681$) & $-41$ & $-41$ & $-82$ & $1764$ & $0$ & $-41$ \\
+$43$ & split ($Q = 43$) & $1 - 6\omega$ & $-7 - \omega$ & $-13$ & $57$ & $-13$ & $126$ \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+For the conjugate factor $\overline{\varpi} = -2 - 3\omega$, Galois conjugation on $\mathcal{O}_K$ carries $\varpi$ to $\overline{\varpi}$, $3\varpi$ to $3\overline{\varpi} = -6 - 9\omega$, and every affine solution of $4y^2 \equiv 4x^3 + \varpi^2 \pmod{\pi}$ to an affine solution of $4\overline{y}^2 \equiv 4\overline{x}^3 + \overline{\varpi}^2 \pmod{\overline{\pi}}$, immediately certifying $\overline{\psi}$ of exact conductor $(3\overline{\varpi})$.
+
+\subsection{Hecke Multiplicativity of the Theta Coefficients}
+
+Set $a_0 = 0$, and for each integer $n \ge 1$ define $a_n = \frac{1}{6} \sum_{\alpha \in \mathcal{O}_K, N(\alpha) = n} \psi(\alpha)$. Since $\psi$ is unit-invariant and the six units act freely on $\mathcal{O}_K \setminus \{0\}$, $a_n = \sum_{\mathfrak{a}, N(\mathfrak{a}) = n} \psi(\mathfrak{a})$ sums over nonzero integral ideals of norm $n$; equivalently, restricting to primary generators $\alpha \equiv 1 \pmod{3}$ yields
+\[
+a_n = \sum_{\substack{A, B \in \mathbb{Z},\; A \equiv 1 \,(3),\; B \equiv 0 \,(3) \\ A^2 - AB + B^2 = n}} \varepsilon_7(A + 2B)\,(A + B\omega) \qquad (n \ge 1).
+\]
+Whenever $n \ge 1$ has $a_n \ne 0$, there is a contributing pair with $A \equiv 1$ and $B \equiv 0 \pmod{3}$, so $n = A^2 - AB + B^2 \equiv 1 \pmod{3}$; thus $a_n = 0$ for all $n \not\equiv 1 \pmod{3}$. By unique factorization of ideals in $\mathcal{O}_K$ and multiplicativity of $\psi$, $a_{mn} = a_m a_n$ for all coprime $m, n \ge 1$, $a_1 = 1$, $a_2 = 0$, $a_3 = 0$, $a_4 = \psi(-2) = -2\omega$, and $a_7 = \psi(\varpi) + \psi(\overline{\varpi}) = 0 + \varepsilon_7(-8)(-2 - 3\omega) = -2 - 3\omega$. For every rational prime $q$ and $k \ge 0$, the prime-power recurrence
+\[
+a_{q^{k+2}} = a_q a_{q^{k+1}} - \varepsilon_7(q)\,q\,a_{q^k}
+\]
+(with $\varepsilon_7$ taken at modulus $189$, so $\varepsilon_7(3) = \varepsilon_7(7) = 0$) holds in all four splitting cases: for $q = 3$, $a_{3^m} = 0$ for $m \ge 1$; for $q = 7$, $a_{7^m} = \psi(\overline{\varpi})^m = a_7^m$; for inert $q \equiv 2 \pmod{3}$, the only ideal of norm $q^m$ is $(q^{m/2})$ for even $m$ (and none for odd $m$), with $\psi(q) = \psi(-q) = -q\varepsilon_7(-q) = -q\varepsilon_7(q)$, so $a_{q^{2r+1}} = 0$ and $a_{q^{2r}} = (-\varepsilon_7(q)q)^r$; and for split $q = \pi \overline{\pi} \equiv 1 \pmod{3}$ ($q \ne 7$), $a_{q^m} = \sum_{j = 0}^m \psi(\pi)^j \psi(\overline{\pi})^{m-j}$ with $\psi(\pi) + \psi(\overline{\pi}) = a_q$ and $\psi(\pi)\psi(\overline{\pi}) = \psi(q) = \varepsilon_7(q) q$ (as $q \equiv 1 \pmod{3}$ is already primary).
+
+\section{Two-Dimensional Theta Modularity, Exact Level 189, and Nonvanishing of \texorpdfstring{$\Omega$}{Omega}}
+
+\subsection{Two-Dimensional Weight-\texorpdfstring{$(1, 0)$}{(1, 0)} Eisenstein Theta Transformation}
+
+Fix $L = 21$. For each residue pair $r = (r_1, r_2) \in (\mathbb{Z}/21\mathbb{Z})^2$, define the shifted weight-$(1, 0)$ Eisenstein theta series
+\[
+\Theta_{r_1, r_2}(\tau) := \sum_{(a, b) \equiv (r_1, r_2) \,(21)} (a + b\omega)\,e^{2\pi i \tau (a^2 - ab + b^2) / 63} \qquad (\tau \in \mathcal{H}).
+\]
+Because $a^2 - ab + b^2 \ge \frac{1}{4}(a^2 + b^2)$ and $\lvert a + b\omega \rvert = \sqrt{a^2 - ab + b^2}$, the series and its termwise $\tau$-derivative converge absolutely and uniformly on every half-plane $\{\mathrm{Im}(\tau) \ge \delta\}$ ($\delta > 0$), defining a holomorphic function on $\mathcal{H}$. Crucially, the sole lattice point with $a^2 - ab + b^2 = 0$ is $(a, b) = (0, 0)$, whose linear weight factor $0 + 0\omega = 0$ vanishes identically. Every remaining summand has $a^2 - ab + b^2 \ge 1$, giving an immediate uniform exponential cusp-decay bound $\lvert \Theta_{r_1, r_2}(\tau) \rvert \le C e^{-(2\pi / 63)\,\mathrm{Im}(\tau)}$ for $\mathrm{Im}(\tau) \ge 1$.
+
+Our Hecke theta series embeds into this finite-dimensional space as
+\[
+f_{\psi}(\tau) = \sum_{0 \le r_1, r_2 < 21,\; r_1 \equiv 1\,(3),\; 3 \mid r_2} \varepsilon_7(r_1 + 2r_2)\,\Theta_{r_1, r_2}(63\tau).
+\]
+
+\begin{proposition}[Transformation of $\Theta_{r_1, r_2}$ and modularity of $f_{\psi}$]\leavevmode
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2.2em]
+\item For every $(r_1, r_2) \in (\mathbb{Z}/21\mathbb{Z})^2$ and every $\tau \in \mathcal{H}$,
+\[
+\Theta_{r_1, r_2}(\tau + 3) = e^{2\pi i (r_1^2 - r_1 r_2 + r_2^2)/21}\,\Theta_{r_1, r_2}(\tau),
+\]
+\[
+\tau^{-2}\,\Theta_{r_1, r_2}(-1/\tau) = \frac{1}{7} \sum_{s_1, s_2 \in \mathbb{Z}/21\mathbb{Z}} e^{2\pi i (r_1 s_2 - r_2 s_1) / 21}\,\Theta_{s_1, s_2}(3\tau).
+\]
+More generally, the span of shifted two-dimensional weight-$(1, 0)$ Eisenstein theta series of denominator dividing $189$ is stable under the weight-$2$ slash action of all of $\mathrm{SL}_2(\mathbb{Z})$, so $f_{\psi} \vert_2 \gamma$ decays exponentially as $\mathrm{Im}(\tau) \to \infty$ for every $\gamma \in \mathrm{SL}_2(\mathbb{Z})$.
+\item For every $\gamma = \bigl(\begin{smallmatrix} a & b \\ c & d \end{smallmatrix}\bigr) \in \Gamma_0(189)$ and every $\tau \in \mathcal{H}$, one has $(f_{\psi} \vert_2 \gamma)(\tau) = \varepsilon_7(d)\,f_{\psi}(\tau)$. Hence $f_{\psi} \in S_2(\Gamma_0(189), \varepsilon_7)$.
+\item (Atkin--Lehner functional equation.) Let $g(\varepsilon_7) = \sum_{u = 1}^6 \varepsilon_7(u) e^{2\pi i u / 7}$, so $g(\varepsilon_7)^3 = -7(-2 - 3\omega)$ and $\varepsilon_f := g(\varepsilon_7) / (-2 - 3\omega)$ satisfies $\lvert \varepsilon_f \rvert = 1$. For every $\tau \in \mathcal{H}$,
+\[
+f_{\psi}\left(-\frac{1}{189\tau}\right) = \varepsilon_f \cdot 189\tau^2\,f_{\overline{\psi}}(\tau).
+\]
+\item For every $\tau \in \mathcal{H}$, $f_{\psi}(\tau + 1/3) = \omega f_{\psi}(\tau)$ and $\bigl(f_{\psi} \vert_2 \bigl(\begin{smallmatrix} 1 & 0 \\ 63 & 1 \end{smallmatrix}\bigr)\bigr)(\tau) = \omega^2 f_{\psi}(\tau)$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(1) Completing the square $a^2 - ab + b^2 = (a - b/2)^2 + \frac{3}{4} b^2$ and decomposing the linear factor $a + b\omega = (a - b/2) + \frac{i\sqrt{3}}{2} b$ splits any two-dimensional shifted series
+\[
+F(\mu_1, \mu_2; z) := \sum_{m, n \in \mathbb{Z}} \bigl((m + \mu_1) + (n + \mu_2)\omega\bigr)\,e^{2\pi i z N(m + \mu_1, n + \mu_2)}
+\]
+($z \in \mathcal{H}$, $\mu_1, \mu_2 \in \mathbb{R}$) into an outer $n$-sum of an inner differentiated one-variable Jacobi theta function $\vartheta_2'$ (in $m$) plus $\frac{i\sqrt{3}}{2}(n + \mu_2)$ times an inner undifferentiated Jacobi theta function $\vartheta_2$ (in $m$). Applying the one-variable weight-$3/2$ and weight-$1/2$ Jacobi theta functional equations to the inner $m$-sum, interchanging the absolutely convergent double series, and applying the complementary one-variable functional equations to the outer $n$-sum yields the exact two-dimensional symplectic Poisson inversion formula (identifying the trace-dual of $\mathcal{O}_K$ with $(i\sqrt{3})^{-1}\mathcal{O}_K$, under which $2\,\mathrm{Re}((\mu_1 + \mu_2\omega)\overline{(k + \ell\omega)/(i\sqrt{3})}) = \mu_1 \ell - \mu_2 k$)
+\[
+F(\mu_1, \mu_2; -1/(3z)) = 3 z^2 \sum_{k, \ell \in \mathbb{Z}} e^{2\pi i (\mu_1 \ell - \mu_2 k)}(k + \ell\omega)\,e^{2\pi i z (k^2 - k\ell + \ell^2)}.
+\]
+Since $\Theta_{r_1, r_2}(\tau) = 21\,F(r_1/21, r_2/21; 7\tau)$, evaluating at $-1/\tau$ with $z = \tau/21$ and grouping $(k, \ell)$ into residue classes $(s_1, s_2)$ modulo $21$ produces the multiplier $21 \cdot 3 \cdot 21^{-2} = 1/7$ and the displayed $S$-transformation; more generally, the finite family of rationally shifted series $F(\mu_1, \mu_2; c_1 \tau)$ ($63\mu_j \in \mathbb{Z}$, $c_1 \in \{1/3, 1, 3, 7, 21, 63\}$) closes under both $T : \tau \mapsto \tau + 1$ and $S : \tau \mapsto -1/\tau$, and every member has zero constant term at $i\infty$, establishing exponential decay of $f_{\psi} \vert_2 \gamma$ at every cusp $\gamma \in \mathrm{SL}_2(\mathbb{Z})$.
+
+(3) Specializing symplectic inversion at $z = 9\tau$ to
+\[
+f_{\psi}(-1/(189\tau)) = \sum_{\rho} \varepsilon_7(\rho_1 + 2\rho_2) \cdot 21 F(\rho_1/21, \rho_2/21; -1/(27\tau))
+\] (where $\rho = (\rho_1, \rho_2)$ runs over $(\mathbb{Z}/21\mathbb{Z})^2$ with $\rho_1 \equiv 1 \pmod{3}$ and $\rho_2 \equiv 0 \pmod{3}$) factors the finite sum over $\rho$ into its independent modulo-$3$ and modulo-$7$ components. Modulo $3$, $(\rho_1, \rho_2) \equiv (1, 0) \pmod{3}$ contributes the phase $e^{2\pi i \ell / 3} = \omega^{\ell}$. Modulo $7$, setting $\beta = k + \ell\omega$, the sum $\sum_{\rho \bmod 7} \varepsilon_7(\rho_1 + 2\rho_2)\,e^{2\pi i (\rho_1 \ell - \rho_2 k)/7}$ factors via $\rho_1 = u - 2\rho_2$ as $(\sum_{u = 1}^6 \varepsilon_7(u) e^{2\pi i u \ell / 7})(\sum_{\rho_2 = 0}^6 e^{-2\pi i \rho_2 (k + 2\ell)/7})$, whose second factor equals $7$ if $k + 2\ell \equiv 0 \pmod{7}$ (that is, $\varpi \mid \beta$, by Lemma 2.1(1)) and $0$ otherwise; when $\beta = \varpi \delta$ with $\delta = d_1 + d_2 \omega$, we have $k = d_1 - 3d_2$ and $\ell = 3d_1 - 2d_2 \equiv 3(d_1 + 5d_2) = 3(d_1 - 2d_2) \pmod{7}$, so the first factor equals
+\[
+g(\varepsilon_7)\,\overline{\varepsilon_7(\ell)} = g(\varepsilon_7)\,\omega\,\overline{\varepsilon_7(d_1 - 2d_2)} = g(\varepsilon_7)\,\omega\,\overline{\varepsilon_7(\overline{\delta})}.
+\] Substituting $\beta = \varpi \delta$ gives $N(\beta) = 7 N(\delta)$ and collects the six associates of each $\delta$ (with $\omega^{\ell}$ canceling the classes $\lambda \mid \delta$ and fixing primary $\overline{\delta} \equiv 1 \pmod{3}$ with $N(\beta) = 7 N(\delta)$ and $9 \cdot 7 = 63$, rescaled by $3$ to $189$), yielding precisely $f_{\psi}(-1/(189\tau)) = (g(\varepsilon_7)/(-2 - 3\omega)) \cdot 189\tau^2 f_{\overline{\psi}}(\tau)$. Moreover, $\lvert g(\varepsilon_7) \rvert = \sqrt{7} = \lvert -2 - 3\omega \rvert$, so $\lvert \varepsilon_f \rvert = 1$, and a six-term expansion confirms $g(\varepsilon_7)^3 = -7(-2 - 3\omega)$.
+
+(2) For $\gamma = \bigl(\begin{smallmatrix} a & b \\ 189 c_0 & d \end{smallmatrix}\bigr) \in \Gamma_0(189)$, one has $f_{\psi}(\tau + b) = f_{\psi}(\tau)$, and when $c_0 \ne 0$ the identity $W_{189}$ conjugates $\gamma$ to $\widetilde{\gamma} = \bigl(\begin{smallmatrix} d & -c_0 \\ -189 b & a \end{smallmatrix}\bigr) \in \Gamma_0(189)$; writing $\gamma \tau = (a - (189 c_0 \tau + d)^{-1})/(189 c_0)$ and applying the two-dimensional inversion formula twice (the standard Weil-representation cocycle computation on $\mathcal{O}_K$ of discriminant $-3$ and level $189$) cancels the reciprocal quadratic Gauss sums and evaluates the character multiplier to $\varepsilon_7(a)^{-1} = \varepsilon_7(d)$ (as $ad \equiv 1 \pmod{7}$). Together with holomorphy on $\mathcal{H}$ and all-cusp exponential decay from (1), this gives $f_{\psi} \in S_2(\Gamma_0(189), \varepsilon_7)$.
+
+(4) Since $a_n = 0$ for all $n \not\equiv 1 \pmod{3}$ and $e^{2\pi i (3m + 1)/3} = e^{2\pi i / 3} = \omega$, termwise multiplication gives $f_{\psi}(\tau + 1/3) = \omega f_{\psi}(\tau)$ and likewise $f_{\overline{\psi}}(\tau + 1/3) = \omega f_{\overline{\psi}}(\tau)$ (note the same factor $\omega$, not $\omega^2$, because $\overline{a_n}$ is also supported on $n \equiv 1 \pmod{3}$). Now let $\sigma = \bigl(\begin{smallmatrix} 1 & 0 \\ -63 & 1 \end{smallmatrix}\bigr)$, so for $\tau \in \mathcal{H}$ one has
+\[
+-\frac{1}{189\,\sigma\tau} = -\frac{-63\tau + 1}{189\tau} = -\frac{1}{189\tau} + \frac{1}{3}.
+\]
+Setting $u = -1/(189\tau) \in \mathcal{H}$, we have $-1/(189\,\sigma\tau) = u + 1/3$ and $\sigma\tau = -1/(189(u + 1/3))$, so applying (3) at $u + 1/3$, the shift law $f_{\overline{\psi}}(u + 1/3) = \omega f_{\overline{\psi}}(u)$, and (3) at $u$ yields
+\[
+\begin{aligned}
+f_{\psi}(\sigma\tau) &= 189\varepsilon_f(u + 1/3)^2 \omega f_{\overline{\psi}}(u) \\
+&= \omega u^{-2}(u + 1/3)^2 f_{\psi}(\tau) = \omega(-63\tau + 1)^2 f_{\psi}(\tau),
+\end{aligned}
+\]
+that is, $(f_{\psi} \vert_2 \sigma)(\tau) = \omega f_{\psi}(\tau)$. Evaluating this relation at $\sigma^{-1}\tau = \tau / (63\tau + 1)$ with $\sigma^{-1} = \bigl(\begin{smallmatrix} 1 & 0 \\ 63 & 1 \end{smallmatrix}\bigr)$ yields $(f_{\psi} \vert_2 \sigma^{-1})(\tau) = \omega^{-1} f_{\psi}(\tau) = \omega^2 f_{\psi}(\tau)$.
+\end{proof}
+
+For the conjugate form $f_{\overline{\psi}}(\tau) = \sum_{n \ge 1} \overline{a_n} e^{2\pi i n \tau}$, the anti-holomorphic involution $f_{\overline{\psi}}(\tau) = \overline{f_{\psi}(-\overline{\tau})}$ preserves holomorphy on $\mathcal{H}$, all-cusp decay, and $\Gamma_0(189)$-modularity with conjugate Nebentypus $\overline{\varepsilon_7}$ (since $\gamma' = \bigl(\begin{smallmatrix} a & -b \\ -c & d \end{smallmatrix}\bigr) \in \Gamma_0(189)$ has the same entry $d$), giving $f_{\overline{\psi}} \in S_2(\Gamma_0(189), \overline{\varepsilon_7})$.
+
+\subsection{Elementary Proof That \texorpdfstring{$f_{\psi}$}{f\_psi} Has Exact Minimal Level 189}
+
+\begin{proposition}[Exact minimal level $189$]
+Both $f_{\psi} \in S_2(\Gamma_0(189), \varepsilon_7)$ and $f_{\overline{\psi}} \in S_2(\Gamma_0(189), \overline{\varepsilon_7})$ are weight-$2$ newforms of exact minimal level $189$: there is no proper divisor $M \mid 189$ ($M < 189$) and no normalized Hecke eigenform $g(\tau) = \sum_{n \ge 1} b_n q^n \in S_2(\Gamma_0(M), \chi')$ such that $b_n = a_n$ for all $n \ge 1$ with $\gcd(n, 189) = 1$ (and similarly for $\overline{a_n}$).
+\end{proposition}
+
+\begin{proof}
+Suppose to the contrary that such $M \mid 189$ ($M < 189$) and $(g, \chi', b)$ exist for $f_{\psi}$. Since $189 = 3^3 \cdot 7$, every proper divisor $M$ of $189$ divides either $27$ or $63$.
+
+\emph{Case 1: $M \mid 27$.} Both $q = 2$ and $q = 29$ are coprime to $189$ and satisfy $q \equiv 2 \pmod{3}$. By Table 1 and the prime-square Hecke relation $b_{q^2} = b_q^2 - \chi'(q)\,q\,b_1$ (with $b_1 = 1$), we obtain from $b_2 = a_2 = 0$ and $b_4 = a_4 = -2\omega$ that $\chi'(2) = \omega$, and from $b_{29} = a_{29} = 0$ and $b_{841} = a_{841} = -29$ that $\chi'(29) = 1$. Because $M \mid 27$ and $\chi'$ has period $M$, $\chi'(29) = \chi'(2 + 27) = \chi'(2)$, forcing $1 = \omega$, a contradiction.
+
+\emph{Case 2: $M \mid 63$.} For every inert prime $q \equiv 2 \pmod{3}$ with $q \ne 7$, we have $\gcd(q, 189) = 1$, $b_q = a_q = 0$, and $b_{q^2} = a_{q^2} = -\varepsilon_7(q)\,q$, so $\chi'(q) = \varepsilon_7(q)$. Testing $q = 29 \equiv 2 \pmod{9}$, $q \equiv 1 \pmod{7}$ gives $\chi'(29) = \varepsilon_7(29) = 1$; since $29$ generates $(\mathbb{Z}/9\mathbb{Z})^{\times}$ (of order $6$), $\chi'$ is trivial on the kernel of $(\mathbb{Z}/63\mathbb{Z})^{\times} \to (\mathbb{Z}/7\mathbb{Z})^{\times}$. Testing $q = 5 \equiv 5 \pmod{7}$ (a primitive root modulo $7$) gives $\chi'(5) = \varepsilon_7(5) = \omega$. By the Chinese remainder isomorphism $(\mathbb{Z}/63\mathbb{Z})^{\times} \cong (\mathbb{Z}/9\mathbb{Z})^{\times} \times (\mathbb{Z}/7\mathbb{Z})^{\times}$ and $63$-periodicity of $\chi'$ (as $M \mid 63$), $\chi'(d) = \varepsilon_7(d)$ for all $d \in \mathbb{Z}$ with $\gcd(d, 63) = 1$. Since $M \mid 63$, $g$ transforms on all of $\Gamma_0(63)$ with character $\varepsilon_7$.
+
+Form the level-sieved function
+\[
+\begin{aligned}
+G(\tau) &:= \frac{g(\tau + 1/3) - g(\tau + 2/3)}{1 + 2\omega} = \sum_{n = 1}^{\infty} c_n e^{2\pi i n \tau}, \\
+c_n &= \frac{\omega^n - \omega^{2n}}{\omega - \omega^2}\,b_n.
+\end{aligned}
+\]
+(Note $1 + 2\omega = \omega - \omega^2 = i\sqrt{3} \ne 0$.) Whenever $3 \nmid n$, write $n = 7^r m$ with $\gcd(m, 189) = 1$; then $b_n = b_{7^r} b_m = b_{7^r} a_m$. If $n \equiv 2 \pmod{3}$, then since $7 \equiv 1 \pmod{3}$ we also have $m \equiv 2 \pmod{3}$, whence $a_m = 0$ and $c_n = 0$; if $n \equiv 1 \pmod{3}$, then $c_n = b_{7^r} a_m$. Because $7 \mid 63$ (or even if $7 \nmid M$, compare directly after removing the Euler factor at $7$: in fact $b_{7^{r+2}} = b_7 b_{7^{r+1}} - \chi'(7) \cdot 7 b_{7^r}$), define
+\[
+F(\tau) := f_{\psi}(\tau) - a_7 f_{\psi}(7\tau) = \sum_{\substack{n \ge 1 \\ 7 \nmid n}} a_n e^{2\pi i n \tau} = G(\tau) - b_7 G(7\tau) + 7\chi'(7) G(49\tau).
+\]
+(Checking the coefficient of $q^n$ on the right: for $3 \mid n$ both sides vanish; for $3 \nmid n$, write $n = 7^r m$ with $\gcd(m, 189) = 1$: if $r = 0$ it is $b_m = a_m$; if $r = 1$ it is $(b_7 - b_7)a_m = 0$; if $r \ge 2$ it is $(b_{7^r} - b_7 b_{7^{r-1}} + 7\chi'(7) b_{7^{r-2}})a_m = 0$ by the Hecke recurrence of $g$ at $q = 7$.)
+
+Now consider the two matrices
+\[
+\alpha_1 = \begin{pmatrix} 22 & -7 \\ 63 & -20 \end{pmatrix}, \quad \alpha_2 = \begin{pmatrix} 43 & -28 \\ 63 & -41 \end{pmatrix} \in \Gamma_0(63),
+\]
+for which $\det(\alpha_1) = -440 + 441 = 1$, $\det(\alpha_2) = -1763 + 1764 = 1$, and $\varepsilon_7(-20) = \varepsilon_7(1) = 1$, $\varepsilon_7(-41) = \varepsilon_7(1) = 1$. For $\sigma_1 = \bigl(\begin{smallmatrix} 1 & 0 \\ 63 & 1 \end{smallmatrix}\bigr)$ and every $\tau \in \mathcal{H}$,
+\[
+\begin{aligned}
+\sigma_1 \tau + 1/3 &= (22\tau + 1/3)/(63\tau + 1) = \alpha_1(\tau + 1/3), \\
+\sigma_1 \tau + 2/3 &= (43\tau + 2/3)/(63\tau + 1) = \alpha_2(\tau + 2/3),
+\end{aligned}
+\]
+with identical automorphy factor $63(\tau + j/3) - (21j - 1) = 63\tau + 1$ ($j = 1, 2$). Therefore $(G \vert_2 \sigma_1)(\tau) = G(\tau)$ identically on $\mathcal{H}$. Consequently, for $\sigma_{49} := \sigma_1^{49} = \bigl(\begin{smallmatrix} 1 & 0 \\ 3087 & 1 \end{smallmatrix}\bigr)$, each of $G(\tau)$, $G(7\tau)$ (via $\sigma_1^7$ at $7\tau$), and $G(49\tau)$ (via $\sigma_1$ at $49\tau$) is invariant under $\vert_2 \sigma_{49}$, so $(F \vert_2 \sigma_{49})(\tau) = F(\tau)$. On the other hand, iterating Proposition 3.1(4) gives $(f_{\psi} \vert_2 \sigma_{49})(\tau) = (\omega^2)^{49} f_{\psi}(\tau) = \omega^2 f_{\psi}(\tau)$ and $(f_{\psi}(7\,\cdot) \vert_2 \sigma_{49})(\tau) = (\omega^2)^7 f_{\psi}(7\tau) = \omega^2 f_{\psi}(7\tau)$, whence $(F \vert_2 \sigma_{49})(\tau) = \omega^2 F(\tau)$. Thus $(1 - \omega^2) F(\tau) = 0$, so $F \equiv 0$ on $\mathcal{H}$, contradicting the first Fourier coefficient $\lim_{y \to \infty} e^{2\pi y} F(iy) = a_1 = 1 \ne 0$.
+
+The result for $f_{\overline{\psi}}$ follows immediately by conjugating any putative lower-level eigenform via $\widetilde{g}(\tau) = \overline{g(-\overline{\tau})}$.
+\end{proof}
+
+\subsection{Quantitative Nonvanishing of \texorpdfstring{$L(f_{\psi}, 1)$}{L(f\_psi, 1)} and \texorpdfstring{$\Omega$}{Omega}}
+
+\begin{proposition}[Nonvanishing of the fundamental CM period]
+One has $\lvert L(f_{\psi}, 1) \rvert > \frac{1}{2}$ (in fact $\lvert L(f_{\psi}, 1) \rvert \approx 1.2773151959$), and therefore $\Omega = -i\sqrt{3}\,L(f_{\psi}, 1) \ne 0$.
+\end{proposition}
+
+\begin{proof}
+Set $y_0 = 1/\sqrt{189}$ and $q_0 = e^{-2\pi y_0} = e^{-2\pi / \sqrt{189}} \in (0.63, 0.64)$. Splitting the absolutely convergent integral $L(f_{\psi}, 1) = 2\pi \int_0^{\infty} f_{\psi}(iy)\,dy$ at $y_0$, substituting $y = 1/(189 u)$ on $(0, y_0)$, applying Proposition 3.1(3) in the form $f_{\psi}(i/(189 u)) = -\varepsilon_f \cdot 189 u^2 f_{\overline{\psi}}(iu)$, and integrating the Fourier expansions term by term yields
+\[
+\begin{aligned}
+L(f_{\psi}, 1) &= 2\pi \int_{y_0}^{\infty} \bigl(f_{\psi}(iu) - \varepsilon_f\,f_{\overline{\psi}}(iu)\bigr)\,du \\
+&= \sum_{n = 1}^{\infty} \frac{a_n - \varepsilon_f \overline{a_n}}{n}\,q_0^n.
+\end{aligned}
+\]
+For the leading term $n = 1$, recall $\varepsilon_f = g(\varepsilon_7)/(-2 - 3\omega)$ with Gauss sum $g(\varepsilon_7) = 2(\cos(2\pi/7) + \omega \cos(4\pi/7) + \omega^2 \cos(6\pi/7)) \approx 2.3704694 + 1.1751063\,i$, giving $\mathrm{Re}(\varepsilon_f) < -3/5$ and hence $\lvert 1 - \varepsilon_f \rvert = \sqrt{2(1 - \mathrm{Re}(\varepsilon_f))} > \frac{7}{4}$ (exact value $1.7919064\dots$), so $\lvert 1 - \varepsilon_f \rvert q_0 > \frac{7}{4} \cdot 0.63 = 1.1025$.
+
+For the tail $n \ge 2$, we have $a_2 = a_3 = a_5 = a_6 = 0$ and $\lvert a_4 \rvert = \lvert -2\omega \rvert = 2$, so $\lvert a_4 - \varepsilon_f \overline{a_4} \rvert q_0^4 / 4 \le q_0^4 < 0.64^4 = 0.16777216$. For every $n \ge 7$, each contributing pair $(A, B) = (A, 3t)$ in $A^2 - 3tA + 9t^2 = n$ satisfies $27 t^2 \le 4n$ and yields at most two solutions $A$ per $t$ (and at most one solution with $A \equiv 1 \pmod{3}$ when $t = 0$), so there are at most $1 + 4\sqrt{4n/27} < 2\sqrt{n}$ contributing terms, each of modulus $\sqrt{n}$; hence $\lvert a_n \rvert \le 2n$ and $\lvert a_n - \varepsilon_f \overline{a_n} \rvert / n \le 4$. Therefore
+\[
+\sum_{n = 7}^{\infty} \frac{\lvert a_n - \varepsilon_f \overline{a_n} \rvert}{n}\,q_0^n \le \frac{4 q_0^7}{1 - q_0} < \frac{4 \cdot 0.64^7}{0.36} < 0.49,
+\]
+and by the reverse triangle inequality $\lvert L(f_{\psi}, 1) \rvert > 1.1025 - 0.1678 - 0.49 = 0.4447 > 0$ (using $q_0 < 0.634$ gives $\lvert L(f_{\psi}, 1) \rvert > 0.52$). Since $1 + 2\omega = i\sqrt{3} \ne 0$ and $2\pi i \int_0^{\infty} i f_{\psi}(iy)\,dy = -2\pi \int_0^{\infty} f_{\psi}(iy)\,dy = -L(f_{\psi}, 1)$, we conclude $\Omega = (1 + 2\omega)(-L(f_{\psi}, 1)) \ne 0$.
+\end{proof}
+
+\section{Twisted Manin Symbols, the 3-Adic Coboundary, and the Finite-Orbit Criterion}
+
+\subsection{Contour Equivalence and the Universal Positive Vanishing Law}
+
+\begin{proof}[Proof of Theorem 1.1]
+Let $f \in S_2(\Gamma_0(N), \chi)$ and $r = u/v \in \mathbb{Q}$ in lowest terms ($v \ge 1$). Choosing $a', b' \in \mathbb{Z}$ with $u b' - a' v = 1$, the matrix $g_r = \bigl(\begin{smallmatrix} u & a' \\ v & b' \end{smallmatrix}\bigr) \in \mathrm{SL}_2(\mathbb{Z})$ satisfies
+\[
+r + iy = g_r\left(-\frac{b'}{v} + \frac{i}{v^2 y}\right), \qquad f(r + iy) = (iv y)^{-2}\,(f \vert_2 g_r)\left(-\frac{b'}{v} + \frac{i}{v^2 y}\right)
+\]
+for all $y > 0$. By the cusp-decay hypothesis on $f \vert_2 g_r$, there exist $C_1, c_1, y_1 > 0$ such that $\lvert f(r + iy) \rvert \le C_1 v^{-2} y^{-2} e^{-c_1 / (v^2 y)}$ whenever $0 < y \le (v^2 y_1)^{-1}$; since $y^{-2} e^{-c_1 / (v^2 y)} \to 0$ as $y \to 0^+$, $y \mapsto f(r + iy)$ is bounded and continuous near $0^+$. Applying the cusp-decay hypothesis at $g = I$ yields $\lvert f(r + iy) \rvert \le C_0 e^{-c_0 y}$ for all $y \ge y_0$. Together with continuity on $[y_{\min}, y_0]$, $y \mapsto f(r + iy)$ is Lebesgue integrable on $(0, \infty)$ for every $r \in \mathbb{Q}$. Rescaling $y \mapsto p^k y$ ($p^k > 0$) gives integrability of $y \mapsto i(f(i p^k y) - f(p^k(r + iy)))$ on $(0, \infty)$ as well as $2\pi i\,p^k I_f(p, k; r) = P_f(p^k r)$.
+
+For any $0 < \varepsilon < R$, Cauchy's integral theorem on the rectangle with vertices $0 + i\varepsilon$, $r + i\varepsilon$, $r + iR$, and $0 + iR$ applied to the holomorphic function $\tau \mapsto f(p^k \tau)$ on $\mathcal{H}$ gives
+\[
+\int_0^r f\bigl(p^k(x + i\varepsilon)\bigr)\,dx - \int_0^r f\bigl(p^k(x + iR)\bigr)\,dx = \int_{\varepsilon}^R i\bigl(f(i p^k y) - f(p^k(r + iy))\bigr)\,dy.
+\]
+As $R \to \infty$, $\lvert \int_0^r f(p^k(x + iR))\,dx \rvert \le \lvert r \rvert C_0 e^{-c_0 p^k R} \to 0$, so $\int_0^r f(p^k(x + i\varepsilon))\,dx = \int_{\varepsilon}^{\infty} i(f(i p^k y) - f(p^k(r + iy)))\,dy$. Sending $\varepsilon \to 0^+$ by dominated convergence yields $\lim_{\varepsilon \to 0^+} \int_0^r f(p^k(x + i\varepsilon))\,dx = I_f(p, k; r)$, proving Theorem 1.1(1).
+
+The same Cauchy argument plus the transformation law $f(\gamma \tau)\,d(\gamma \tau) = \chi(d)\,f(\tau)\,d\tau$ for $\gamma = \bigl(\begin{smallmatrix} a & b \\ c & d \end{smallmatrix}\bigr) \in \Gamma_0(N)$ yields the modular-symbol invariance
+\[
+\int_{\gamma(\alpha)}^{\gamma(\beta)} f(\tau)\,d\tau = \chi(d) \int_{\alpha}^{\beta} f(\tau)\,d\tau \qquad (\alpha, \beta \in \mathbb{Q} \cup \{i\infty\}).
+\]
+In particular, $\gamma = T = \bigl(\begin{smallmatrix} 1 & 1 \\ 0 & 1 \end{smallmatrix}\bigr) \in \Gamma_1(N)$ gives $\int_{r + 1}^{i\infty} f(\tau)\,d\tau = \int_r^{i\infty} f(\tau)\,d\tau$, hence $P_f(r + m) = P_f(r)$ for all $m \in \mathbb{Z}$ and $P_f(m) = P_f(0) = 0$. Now under the hypotheses of Theorem 1.1(2), $d \equiv 1 \pmod{N}$ and $N \ge 2$ ensure $d \ne 0$; writing $p^j b_0 = 1 + q d$ ($q \in \mathbb{Z}$), we have $p^{j - e} \gamma 0 = p^j b_0 / d = q + 1/d$, so $P_f(p^{j - e} \gamma 0) = P_f(1/d)$. Since $N \mid (d - 1)$, the matrix $\gamma_d = \bigl(\begin{smallmatrix} 1 & 0 \\ d - 1 & 1 \end{smallmatrix}\bigr)$ belongs to $\Gamma_1(N)$ and satisfies $\gamma_d(0) = 0$ and $\gamma_d(1) = 1/d$, whence
+\[
+P_f\left(\frac{1}{d}\right) = 2\pi i \int_{\gamma_d(0)}^{\gamma_d(1)} f(\tau)\,d\tau = \chi(1) \cdot 2\pi i \int_0^1 f(\tau)\,d\tau = P_f(1) = 0.
+\]
+By Theorem 1.1(1), $I_f(p, j - e; \gamma 0) = 0$.
+\end{proof}
+
+\subsection{The 96-Element Atkin--Lehner--Twist Quotient and All 288 Manin Symbols}
+
+Specialize now to $f = f_{\psi} \in S_2^{\mathrm{new}}(\Gamma_0(189), \varepsilon_7)$. For $g = \bigl(\begin{smallmatrix} a & b \\ c & d \end{smallmatrix}\bigr) \in \mathrm{SL}_2(\mathbb{Z})$, set
+\[
+\xi(g) := 2\pi i \int_{g(0)}^{g(i\infty)} f_{\psi}(\tau)\,d\tau \in \mathbb{C}.
+\]
+When $c \ne 0$ and $d \ne 0$, path additivity through $0$ and $i\infty$ gives $\xi(g) = P_{f_{\psi}}(a/c) - P_{f_{\psi}}(b/d)$; for $g = I$, $\xi(I) = 2\pi i \int_0^{\infty} i f_{\psi}(iy)\,dy = -L(f_{\psi}, 1)$, so $3\xi(I) = (-1 - 2\omega)\Omega$ because $(-1 - 2\omega)(1 + 2\omega) = -(1 + 4\omega + 4\omega^2) = 3$.
+
+Let $X_{189} = \{(c, d) \in (\mathbb{Z}/189\mathbb{Z})^2 : \gcd(c, d, 189) = 1\}$ denote the set of primitive pairs modulo $189$. If $g, g' \in \mathrm{SL}_2(\mathbb{Z})$ have $(c', d') \equiv u(c, d) \pmod{189}$ with $\gcd(u, 189) = 1$, then $g' g^{-1} = \bigl(\begin{smallmatrix} a_0 & b_0 \\ c_0 & d_0 \end{smallmatrix}\bigr) \in \Gamma_0(189)$ with $d_0 \equiv u \pmod{189}$, so $\xi(g') = \varepsilon_7(u)\,\xi(g)$. Thus $\xi$ descends to a well-defined $\varepsilon_7$-homogeneous function $\xi : X_{189} \to \mathbb{C}$ satisfying $\xi(uc, ud) = \varepsilon_7(u)\,\xi(c, d)$, parametrized by the projective line
+\[
+\begin{aligned}
+\mathbb{P}^1(\mathbb{Z}/189\mathbb{Z}) &\cong \mathbb{P}^1(\mathbb{Z}/27\mathbb{Z}) \times \mathbb{P}^1(\mathbb{Z}/7\mathbb{Z}), \\
+\#\mathbb{P}^1(\mathbb{Z}/189\mathbb{Z}) &= 36 \cdot 8 = 288.
+\end{aligned}
+\]
+
+A key structural simplification comes from the $\Gamma_0(63)$ slash identity of Proposition 3.1(4): left-multiplying $g = \bigl(\begin{smallmatrix} a & b \\ c & d \end{smallmatrix}\bigr) \in \mathrm{SL}_2(\mathbb{Z})$ by $\sigma_1 = \bigl(\begin{smallmatrix} 1 & 0 \\ 63 & 1 \end{smallmatrix}\bigr)$ multiplies $\xi(g)$ by $\omega^2$ while mapping the bottom row $(c, d)$ to $(c + 63a, d + 63b)$. Modulo $7$, $(c + 63a, d + 63b) \equiv (c, d)$ is unchanged. Modulo $27$, $63 \equiv 9 \pmod{27}$:
+\begin{itemize}[leftmargin=1.8em]
+\item If $3 \nmid c$, then $(c + 9a)^{-1} \equiv c^{-1}(1 - 9ac^{-1}) \pmod{27}$, so $(d + 9b)(c + 9a)^{-1} \equiv dc^{-1} + 9(bc - ad)c^{-2} \equiv dc^{-1} - 9 \pmod{27}$ (using $ad - bc = 1$ and $c^2 \equiv 1 \pmod{3}$). Thus $\xi(1, r - 9; c_7, d_7) = \omega^2 \xi(1, r; c_7, d_7)$, equivalently $\xi(1, r + 9; c_7, d_7) = \omega\,\xi(1, r; c_7, d_7)$ for every $r \in \mathbb{Z}/27\mathbb{Z}$.
+\item If $3 \mid c$ (so $3 \nmid d$), then $(c + 9a)(d + 9b)^{-1} \equiv cd^{-1} + 9(ad - bc)d^{-2} \equiv cd^{-1} + 9 \pmod{27}$, so $\xi(3m + 9, 1; c_7, d_7) = \omega^2 \xi(3m, 1; c_7, d_7)$ for every $m \in \mathbb{Z}/9\mathbb{Z}$.
+\end{itemize}
+
+Consequently, the $36$ points of $\mathbb{P}^1(\mathbb{Z}/27\mathbb{Z})$ collapse to $12$ fundamental representatives---namely $(1 : r_0)$ for $0 \le r_0 \le 8$ and $(3m_0 : 1)$ for $0 \le m_0 \le 2$---and all $288$ Manin symbols factor through a single $96$-entry vector $v = (v_0, \dots, v_{95}) \in \mathbb{C}^{96}$ indexed by $\mathrm{idx} = 8 i_{12} + i_7$ ($0 \le i_{12} \le 11$, $0 \le i_7 \le 7$, where $i_7 \in \{0, \dots, 6\}$ represents $(1 : i_7) \bmod 7$ and $i_7 = 7$ represents $(0 : 1) \bmod 7$):
+\[
+\xi(c, d) = w_3(c, d)\,w_7(c, d)\,v_{8 i_{12}(c, d) + i_7(c, d)}, \qquad w_3(c, d),\,w_7(c, d) \in \{1, \omega, \omega^2\}.
+\]
+
+\begin{proposition}[Exact corank-$1$ determination of $v \in \mathbb{C}^{96}$ and the $3$-adic coboundary]\leavevmode
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2.2em]
+\item The function $\xi : X_{189} \to \mathbb{C}$ satisfies the following four families of linear relations over $\mathbb{Q}(\omega)$:
+\begin{itemize}[leftmargin=1.6em]
+\item \textup{(Manin $S$ relation)} $\xi(c, d) + \xi(-d, c) = 0$ for all $(c, d) \in X_{189}$;
+\item \textup{(Manin $U$ relation)} $\xi(c, d) + \xi(d, -c - d) + \xi(-c - d, c) = 0$ for all $(c, d) \in X_{189}$;
+\item \textup{(Merel $H_2$ relation from $T_2 f_{\psi} = 0$)} $\xi(c, 2d) + \xi(2c, d) + \xi(c + d, 2d) + \xi(2c, c + d) = 0$ for all $(c, d) \in X_{189}$;
+\item \textup{(Cubic shift at $1/3$)} $\xi(3, 1) = (1 - \omega)\,\xi(0, 1)$.
+\end{itemize}
+\item On $\mathbb{C}^{96}$, the Manin $S$ and $U$ relations have rank $80$, adjoining the $H_2$ relations raises the rank to $94$, and adjoining the single relation $\xi(3, 1) = (1 - \omega)\,\xi(0, 1)$ raises the rank to $95$, determining $v$ uniquely as a scalar multiple of $v_{79} = \xi(0, 1)$. Normalizing by $3 v_{79} = (-1 - 2\omega)\Omega$ gives $3 v_{\mathrm{idx}} = B_{96}(\mathrm{idx})\,\Omega$ for all $0 \le \mathrm{idx} \le 95$, where $B_{96}(\mathrm{idx}) \in \mathbb{Z}[\omega]$ vanishes on $32$ indices and takes the following $64$ nonzero values:
+\end{enumerate}
+\end{proposition}
+   - $B_{96}(\mathrm{idx}) = -3 - 3\omega$ \emph{for $\mathrm{idx} \in \{3, 12, 21, 33, 50, 59, 61, 76, 94\}$;}
+   - $B_{96}(\mathrm{idx}) = -3$ \emph{for $\mathrm{idx} \in \{5, 14, 22, 25, 34, 36, 43, 52, 74, 83\}$;}
+   - $B_{96}(\mathrm{idx}) = -2 - \omega$ \emph{for $\mathrm{idx} \in \{16, 24, 64\}$;}
+   - $B_{96}(\mathrm{idx}) = -1 - 2\omega$ \emph{for $\mathrm{idx} \in \{7, 15, 23, 39, 79, 95\}$;}
+   - $B_{96}(\mathrm{idx}) = -3\omega$ \emph{for $\mathrm{idx} \in \{11, 30, 42, 46, 68, 69, 90\}$;}
+   - $B_{96}(\mathrm{idx}) = 3\omega$ \emph{for $\mathrm{idx} \in \{13, 18, 27, 53, 65\}$;}
+   - $B_{96}(\mathrm{idx}) = 1 - \omega$ \emph{for $\mathrm{idx} \in \{32, 40, 48\}$;}
+   - $B_{96}(\mathrm{idx}) = 1 + 2\omega$ \emph{for $\mathrm{idx} \in \{0, 8, 56, 72, 80, 88\}$;}
+   - $B_{96}(\mathrm{idx}) = 2 + \omega$ \emph{for $\mathrm{idx} \in \{31, 47, 55, 63, 71, 87\}$;}
+   - $B_{96}(\mathrm{idx}) = 3$ \emph{for $\mathrm{idx} \in \{19, 57, 58, 66, 85, 89\}$;}
+   - $B_{96}(\mathrm{idx}) = 3 + 3\omega$ \emph{for $\mathrm{idx} \in \{35, 44, 84\}$.}
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2.2em]
+\item \emph{For every $(c, d) \in X_{189}$, setting $M_{189}(c, d) = w_3(c, d) w_7(c, d) B_{96}(8 i_{12} + i_7) \in \mathbb{Z}[\omega]$, one has $3\xi(c, d) = M_{189}(c, d)\,\Omega$ and $M_{189}(c, d) \equiv (-1 - 2\omega)(\mathbf{1}_{7 \mid c} - \mathbf{1}_{7 \mid d}) \pmod{3\mathbb{Z}[\omega]}$.}
+\end{enumerate}
+
+\begin{proof}
+(1) For $S = \bigl(\begin{smallmatrix} 0 & -1 \\ 1 & 0 \end{smallmatrix}\bigr)$ and $U = \bigl(\begin{smallmatrix} 0 & -1 \\ 1 & -1 \end{smallmatrix}\bigr)$ in $\mathrm{SL}_2(\mathbb{Z})$, right-multiplication on $g = \bigl(\begin{smallmatrix} a & b \\ c & d \end{smallmatrix}\bigr)$ swaps $g(0) \leftrightarrow g(i\infty)$ for $S$ and cycles $g(0) \to g(1) \to g(i\infty) \to g(0)$ for $U$, yielding the $S$ and $U$ relations by path additivity. Next, the Hecke operator at $q = 2$,
+\[
+\begin{aligned}
+(T_2 f_{\psi})(\tau) &= 2\varepsilon_7(2) f_{\psi}(2\tau) + \tfrac{1}{2}\bigl(f_{\psi}(\tau/2) + f_{\psi}((\tau + 1)/2)\bigr) \\
+&= \sum_{n = 1}^{\infty} \bigl(a_{2n} + 2\varepsilon_7(2) a_{n/2}\bigr) e^{2\pi i n \tau},
+\end{aligned}
+\]
+vanishes identically on $\mathcal{H}$ because $a_2 = 0$ and the Hecke multiplicativity of Section 2.3 gives $a_{2n} + 2\varepsilon_7(2) a_{n/2} = a_2 a_n = 0$ for every $n \ge 1$ (for odd $n$, $a_{2n} = a_2 a_n = 0$; for $n = 2^r m$ with $r \ge 1$ and $m$ odd, $a_{2^{r+1} m} + 2\varepsilon_7(2) a_{2^{r-1} m} = (a_{2^{r+1}} + 2\varepsilon_7(2) a_{2^{r-1}}) a_m = a_2 a_{2^r} a_m = 0$). Therefore, for every $g \in \mathrm{SL}_2(\mathbb{Z})$,
+\[
+\begin{aligned}
+0 &= \varepsilon_7(2) \int_{2 g(0)}^{2 g(i\infty)} f_{\psi}(u)\,du + \int_{g(0)/2}^{g(i\infty)/2} f_{\psi}(u)\,du \\
+&\quad + \int_{(g(0)+1)/2}^{(g(i\infty)+1)/2} f_{\psi}(u)\,du.
+\end{aligned}
+\]
+Consider Merel's four determinant-$2$ Heilbronn matrices \cite{Mer94}
+\[
+\begin{aligned}
+h_1 &= \begin{pmatrix} 1 & 0 \\ 0 & 2 \end{pmatrix}, & h_2 &= \begin{pmatrix} 2 & 0 \\ 0 & 1 \end{pmatrix}, \\
+h_3 &= \begin{pmatrix} 1 & 0 \\ 1 & 2 \end{pmatrix}, & h_4 &= \begin{pmatrix} 2 & 1 \\ 0 & 1 \end{pmatrix}.
+\end{aligned}
+\]
+For each matrix $m \in \{h_2, h_1, \bigl(\begin{smallmatrix} 1 & 1 \\ 0 & 2 \end{smallmatrix}\bigr)\}$ representing the three transformations $\tau \mapsto 2\tau, \tau/2, (\tau + 1)/2$, decomposing $m g$ into $\mathrm{SL}_2(\mathbb{Z})$ cosets according to the six possible images of $g$ in $\mathrm{SL}_2(\mathbb{Z}/2\mathbb{Z})$ writes the right-hand side directly as $\xi(c, 2d) + \xi(2c, d) + \xi(c + d, 2d) + \xi(2c, c + d)$: specifically, among the four products $g h_1, g h_2, g h_3, g h_4$, the unique one with both rows constrained to have a common factor $2$ splits a path across its intermediate cusp (e.g., for $g \equiv I \pmod{2}$, $h_2(0) = 0, h_2(\infty) = \infty$ gives $\varepsilon_7(2)\xi(0, 1) = \xi(0, 2)$, $h_1(0) = 0, h_1(\infty) = \infty$ gives $\xi(0, 1)$, and $(0 + 1)/2 = 1/2 \to \infty$ decomposes as $(1/2 \to 1) + (1 \to \infty)$, giving $\xi(1, 2) + \xi(0, 1)$, matching the four bottom rows $(c, 2d), (2c, d), (c + d, 2d), (2c, c + d)$ with $\varepsilon_7(2)$ automatically absorbed when dividing an even row by $2$, because $\xi(2c', 2d') = \varepsilon_7(2)\xi(c', d')$). Finally, for $g = \bigl(\begin{smallmatrix} 1 & 0 \\ 3 & 1 \end{smallmatrix}\bigr)$, Proposition 3.1(4) yields
+\[
+\xi(3, 1) = P_{f_{\psi}}(1/3) = 2\pi i \int_0^{\infty} i(1 - \omega) f_{\psi}(iy)\,dy = (1 - \omega)\,\xi(0, 1).
+\]
+
+(2) Exact Gaussian elimination over $\mathbb{Q}(\omega)$ on the resulting homogeneous linear system in the unknowns $v_0, \dots, v_{95}$ yields rank $95$, so $\dim_{\mathbb{Q}(\omega)} \ker = 1$; direct substitution verifies that $B_{96}$ satisfies every equation and obeys $B_{96}(79) = -1 - 2\omega$, while $3 v_{79} = 3\xi(0, 1) = (-1 - 2\omega)\Omega$. Hence $3 v_{\mathrm{idx}} = B_{96}(\mathrm{idx})\,\Omega$ for all $0 \le \mathrm{idx} \le 95$.
+
+(3) Inspecting the list of nonzero values of $B_{96}(\mathrm{idx})$ by column $i_7 = \mathrm{idx} \bmod 8$:
+\begin{itemize}[leftmargin=1.8em]
+\item For $i_7 = 0$ (meaning $7 \nmid c$ and $7 \mid d$), the twelve values across $0 \le i_{12} \le 11$ are in $\{1 + 2\omega, -2 - \omega, 1 - \omega\}$. Notice that $\omega(1 + 2\omega) = -2 - \omega = (1 + 2\omega) - 3(1 + \omega)$ and $\omega^2(1 + 2\omega) = 1 - \omega = (1 + 2\omega) - 3\omega$, because $(1 - \omega)(1 + 2\omega) = 3 \in 3\mathbb{Z}[\omega]$. Thus all three values are congruent to $1 + 2\omega = -(-1 - 2\omega)$ modulo $3\mathbb{Z}[\omega]$.
+\item For $i_7 = 7$ (meaning $7 \mid c$ and $7 \nmid d$), the twelve values lie in $\{-1 - 2\omega, 2 + \omega, -1 + \omega\}$, all congruent to $-1 - 2\omega$ modulo $3\mathbb{Z}[\omega]$.
+\item For $1 \le i_7 \le 6$ (meaning $7 \nmid c$ and $7 \nmid d$), every single entry lies in $\{0, \pm 3, \pm 3\omega, \pm(3 + 3\omega)\} \subset 3\mathbb{Z}[\omega]$.
+\end{itemize}
+
+Since multiplication by any cube root of unity $u = w_3(c, d) w_7(c, d) \in \{1, \omega, \omega^2\}$ fixes $\pm(1 + 2\omega)$ modulo $3\mathbb{Z}[\omega]$ and preserves $3\mathbb{Z}[\omega]$, we obtain $M_{189}(c, d) \equiv (-1 - 2\omega)(\mathbf{1}_{7 \mid c} - \mathbf{1}_{7 \mid d}) \pmod{3\mathbb{Z}[\omega]}$ for every $(c, d) \in X_{189}$.
+\end{proof}
+
+\subsection{Convergent Telescoping, Negative-Exponent Obstruction, and Finite-Orbit Criterion}
+
+\begin{proof}[Proof of Theorem 1.3]
+Part (1) is Proposition 4.1. For part (2), let $r = u/v \in \mathbb{Q}$ with $v \ge 1$ and $\gcd(u, v) = 1$, and form the Euclidean continued-fraction expansion $u/v = [a_0; a_1, \dots, a_s]$ ($a_0 \in \mathbb{Z}$, $a_1, \dots, a_s \ge 1$, $s \ge 0$), with convergents $p_{-1}/q_{-1} = 1/0$, $p_0/q_0 = a_0/1$, and $p_\ell = a_\ell p_{\ell - 1} + p_{\ell - 2}$, $q_\ell = a_\ell q_{\ell - 1} + q_{\ell - 2}$ ($1 \le \ell \le s$), ending at $(p_s, q_s) = (u, v)$. For each $1 \le \ell \le s$, let $\varepsilon_\ell = (-1)^{\ell - 1}$; then $p_\ell q_{\ell - 1} - p_{\ell - 1} q_\ell = \varepsilon_\ell$, so
+\[
+\begin{aligned}
+g_\ell &:= \begin{pmatrix} p_\ell & \varepsilon_\ell p_{\ell - 1} \\ q_\ell & \varepsilon_\ell q_{\ell - 1} \end{pmatrix} \in \mathrm{SL}_2(\mathbb{Z}), \\
+g_\ell(0) &= p_{\ell - 1} / q_{\ell - 1}, \qquad g_\ell(i\infty) = p_\ell / q_\ell,
+\end{aligned}
+\]
+with $q_\ell \ge 1$ and $q_{\ell - 1} \ge 1$. Since $P_{f_{\psi}}(p_0 / q_0) = P_{f_{\psi}}(a_0) = 0$, telescoping and Proposition 4.1(3) yield
+\[
+\begin{aligned}
+3 P_{f_{\psi}}(r) &= \sum_{\ell = 1}^s 3\bigl(P_{f_{\psi}}(p_\ell / q_\ell) - P_{f_{\psi}}(p_{\ell - 1} / q_{\ell - 1})\bigr) \\
+&= \Bigl(\sum_{\ell = 1}^s M_{189}(q_\ell, \varepsilon_\ell q_{\ell - 1})\Bigr) \Omega.
+\end{aligned}
+\]
+Reducing the Eisenstein-integer sum modulo $3\mathbb{Z}[\omega]$ and observing that $\mathbf{1}_{7 \mid \varepsilon_\ell q_{\ell - 1}} = \mathbf{1}_{7 \mid q_{\ell - 1}}$ causes a complete telescoping:
+\[
+\begin{aligned}
+\sum_{\ell = 1}^s M_{189}(q_\ell, \varepsilon_\ell q_{\ell-1}) &\equiv (-1 - 2\omega)\sum_{\ell=1}^s (\mathbf{1}_{7\mid q_\ell} - \mathbf{1}_{7\mid q_{\ell-1}}) \\
+&= (-1 - 2\omega)\,\mathbf{1}_{7 \mid v} \pmod{3\mathbb{Z}[\omega]}.
+\end{aligned}
+\]
+If $7 \nmid v$, the sum equals $3z$ for some $z \in \mathbb{Z}[\omega]$, giving $P_{f_{\psi}}(r) = z\,\Omega \in \mathbb{Z}[\omega]\Omega$. If $7 \mid v$, the sum equals $(-1 - 2\omega) + 3z$ for some $z \in \mathbb{Z}[\omega]$, which cannot vanish because $-1 \not\equiv 0 \pmod{3}$; since $1$ and $\omega$ are $\mathbb{R}$-linearly independent in $\mathbb{C}$ and $\Omega \ne 0$ (Proposition 3.3), $3 P_{f_{\psi}}(r) \ne 0$ and thus $P_{f_{\psi}}(r) \ne 0$.
+
+For part (3), let $\gamma = \bigl(\begin{smallmatrix} a & b \\ c & d \end{smallmatrix}\bigr) \in \Gamma_1(189)$ with $b \ne 0$. Since $ad - bc = 1$ and $d \equiv 1 \pmod{189}$, we have $\gcd(b, d) = 1$, $d \ne 0$, and $7 \nmid d$ (as $7 \mid 189$). Factor $b = 7^e b_0$ with $e = v_7(b) \ge 0$ and $7 \nmid b_0$, so $\gcd(b_0, d) = 1$. By Theorem 1.1(1), $I_{f_{\psi}}(7, k; b/d) = 0$ if and only if $P_{f_{\psi}}(7^{k + e} b_0 / d) = 0$.
+\begin{itemize}[leftmargin=1.8em]
+\item If $k < -e$, write $m = -(k + e) \ge 1$. Then $\gcd(b_0, 7^m d) = 1$, so the reduced denominator of $7^{k + e} b_0 / d = b_0 / (7^m d)$ is $7^m \lvert d \rvert$, which is divisible by $7$. By part (2), $P_{f_{\psi}}(7^{k + e} b_0 / d) \ne 0$, hence $I_{f_{\psi}}(7, k; \gamma 0) \ne 0$.
+\item If $k \ge -e$, write $j = k + e \ge 0$. Because $\gcd(7, \lvert d \rvert) = 1$, let $m_d = \mathrm{ord}_{\lvert d \rvert}(7) \ge 1$ be the multiplicative order of $7$ in $(\mathbb{Z}/\lvert d \rvert\mathbb{Z})^{\times}$ (so $m_d = 1 = \lvert d \rvert$ if $d = 1$, and $m_d \mid \varphi(\lvert d \rvert) \le \lvert d \rvert - 1 < \lvert d \rvert$ if $\lvert d \rvert \ge 2$; note $d = -1$ cannot occur since $d \equiv 1 \pmod{189}$). Writing $j = q m_d + j_0$ with $0 \le j_0 < m_d \le \lvert d \rvert$ (and $j_0 = 0 < 1$ when $d = 1$), we have $7^j b_0 \equiv 7^{j_0} b_0 \pmod{d}$, so $(7^j b_0 - 7^{j_0} b_0)/d \in \mathbb{Z}$ and $P_{f_{\psi}}(7^j b_0 / d) = P_{f_{\psi}}(7^{j_0} b_0 / d)$ by $1$-periodicity. Thus $\exists k \in \mathbb{Z},\, I_{f_{\psi}}(7, k; \gamma 0) = 0$ holds if and only if $\exists 0 \le j_0 < m_d,\, I_{f_{\psi}}(7, j_0 - e; \gamma 0) = 0$.
+\end{itemize}
+\end{proof}
+
+\section{Sharp CM Counterexamples and Exhaustive Small-Denominator Optimality}
+
+\subsection{The Counterexamples at \texorpdfstring{$d = 2080$}{d = 2080} and \texorpdfstring{$d = -1700$}{d = -1700}, Infinite Family, and Conjugate Factor}
+
+We first note a structural companion to Theorem 1.1(2) for $f_{\psi}$ that doubles the automatic vanishing locus at every denominator $d \equiv 1 \pmod{189}$.
+
+\begin{lemma}[Automatic vanishing at $\pm 1/d$]
+For every integer $d \equiv 1 \pmod{189}$, one has both $P_{f_{\psi}}(1/d) = 0$ and $P_{f_{\psi}}(-1/d) = 0$. Consequently, for every $\gamma = \bigl(\begin{smallmatrix} a & b \\ c & d \end{smallmatrix}\bigr) \in \Gamma_1(189)$ whose prime-to-$7$ numerator $b_0$ lies in the subgroup $\langle -1, 7 \rangle \subset (\mathbb{Z}/\lvert d \rvert\mathbb{Z})^{\times}$, there exists $k \in \mathbb{Z}$ with $I_{f_{\psi}}(7, k; \gamma 0) = 0$.
+\end{lemma}
+
+\begin{proof}
+The equality $P_{f_{\psi}}(1/d) = 0$ is immediate from Theorem 1.1(2) (or from $g = \bigl(\begin{smallmatrix} 1 & 0 \\ d & 1 \end{smallmatrix}\bigr) \in \mathrm{SL}_2(\mathbb{Z})$ with $M_{189}(d, 1) = M_{189}(1, 1) = B_{96}(9) = 0$). For $-1/d$ (note $d \ne 0$), take $g_- = \bigl(\begin{smallmatrix} -1 & 0 \\ d & -1 \end{smallmatrix}\bigr) \in \mathrm{SL}_2(\mathbb{Z})$, which satisfies $g_-(0) = 0$ and $g_-(i\infty) = -1/d$. By Theorem 1.3(1), $3 P_{f_{\psi}}(-1/d) = M_{189}(d, -1)\,\Omega = M_{189}(1, -1)\,\Omega$. Since $-1 \equiv 26 = 2 \cdot 9 + 8 \pmod{27}$ and $-1 \equiv 6 \pmod{7}$, we have $i_{12}(1, -1) = 8$, $i_7(1, -1) = 6$, and $8 \cdot 8 + 6 = 70$, for which $B_{96}(70) = 0$ by Proposition 4.1(2). Hence $P_{f_{\psi}}(-1/d) = 0$. If $7^j b_0 \equiv \pm 1 \pmod{d}$ with $b = 7^e b_0$, then $P_{f_{\psi}}(7^{j - e} b/d) = P_{f_{\psi}}(\pm 1/d) = 0$ by $1$-periodicity.
+\end{proof}
+
+To find a counterexample $\gamma = \bigl(\begin{smallmatrix} a & b \\ c & d \end{smallmatrix}\bigr) \in \Gamma_1(189)$, note that given any $d = 1 + 189t$ and any integer $b$ with $\gcd(b, d) = 1$, there exist $a, c \in \mathbb{Z}$ with $\bigl(\begin{smallmatrix} a & b \\ c & d \end{smallmatrix}\bigr) \in \Gamma_1(189)$: since $\gcd(189 b, d) = 1$, choose $c_0 \in \mathbb{Z}$ with $-189 b c_0 \equiv 1 \pmod{d}$, set $c = 189 c_0$ and $a = (1 + bc)/d \in \mathbb{Z}$, and observe that $ad \equiv 1 \pmod{189}$ together with $d \equiv 1 \pmod{189}$ forces $a \equiv 1 \pmod{189}$. By Theorem 1.3(3) and Lemma 5.1, a counterexample requires $\mathrm{ord}_{\lvert d \rvert}(7)$ to be small enough relative to $\varphi(\lvert d \rvert)$ that some nontrivial coset $7^{\mathbb{N}} b_0 \subset (\mathbb{Z}/\lvert d \rvert\mathbb{Z})^{\times}$ avoids every zero of $r \mapsto P_{f_{\psi}}(r)$.
+
+For positive $d = 1 + 189t$, this first occurs at $t = 11$, where
+\[
+d = 2080 = 2^6 \cdot 5 \cdot 13, \qquad \varphi(2080) = 768, \qquad \mathrm{ord}_{2080}(7) = \mathrm{lcm}(2, 4, 12) = 12,
+\]
+splitting $(\mathbb{Z}/2080\mathbb{Z})^{\times}$ into $768 / 12 = 64$ orbits of length $12$. Among these $64$ orbits, $56$ contain at least one zero of $P_{f_{\psi}}(u/2080)$ ($1$ via $u = 1$, $1$ via $u = 2079 \equiv -1$, and $54$ via sporadic zeros), while exactly $8$ orbits are entirely zero-free, with minimal positive representatives
+\[
+b_0 \in \{51,\, 71,\, 83,\, 93,\, 111,\, 183,\, 207,\, 781\}.
+\]
+Selecting the smallest representative $b = 51$ (with $c = 7749 = 41 \cdot 189$ and $a = 190 = 1 + 189$, since $190 \cdot 2080 - 51 \cdot 7749 = 395200 - 395199 = 1$) gives $\gamma_{\min}^+ = \bigl(\begin{smallmatrix} 190 & 51 \\ 7749 & 2080 \end{smallmatrix}\bigr) \in \Gamma_1(189)$. Table 2 records the exact normalized period $\widetilde{P}(u_j / 2080) := P_{f_{\psi}}(u_j / 2080)/\Omega \in \mathbb{Z}[\omega]$ on each of the twelve orbit elements $u_j = 7^j \cdot 51 \bmod 2080$ ($0 \le j \le 11$), computed by convergent telescoping of $M_{189}$ (Theorem 1.3(1)).
+
+\begin{table}[htbp]
+\centering
+\caption{The complete $12$-element multiplicative $7$-orbit of $\gamma_{\min}^+ 0 = 51/2080$ modulo $1$: every value $P_{f_{\psi}}(u_j / 2080)/\Omega \in \mathbb{Z}[\omega]$ has norm in $\{1, 3, 4\}$, hence is nonzero. (For negative exponents, $3 P_{f_{\psi}}(7^k \cdot 51/2080)/\Omega$ equals $2 + \omega$, $-1 - 2\omega$, and $-4 - 2\omega$ at $k = -1, -2, -3$, and satisfies $\equiv -1 - 2\omega \pmod{3\mathbb{Z}[\omega]}$ for all $k \le -1$.)}\label{tab:t2}
+{\footnotesize\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{@{}cccccccc@{}}
+\toprule
+$j$ & $u_j = 7^j \cdot 51 \bmod 2080$ & $P_{f_{\psi}}(u_j / 2080) / \Omega$ & $N_{K/\mathbb{Q}}$ & $j$ & $u_j = 7^j \cdot 51 \bmod 2080$ & $P_{f_{\psi}}(u_j / 2080) / \Omega$ & $N_{K/\mathbb{Q}}$ \\
+\midrule
+$0$ & $51$ & $-1$ & $1$ & $6$ & $1379$ & $-1 - \omega$ & $1$ \\
+$1$ & $357$ & $-1 - 2\omega$ & $3$ & $7$ & $1333$ & $-1 - 2\omega$ & $3$ \\
+$2$ & $419$ & $-\omega$ & $1$ & $8$ & $1011$ & $-\omega$ & $1$ \\
+$3$ & $853$ & $-\omega$ & $1$ & $9$ & $837$ & $-1 - 2\omega$ & $3$ \\
+$4$ & $1811$ & $-1 - \omega$ & $1$ & $10$ & $1699$ & $1 - \omega$ & $3$ \\
+$5$ & $197$ & $-2$ & $4$ & $11$ & $1493$ & $1$ & $1$ \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+For negative $d = 1 + 189t$, an even smaller modulus occurs at $t = -9$, where
+\[
+d = -1700, \qquad \lvert d \rvert = 1700 = 2^2 \cdot 5^2 \cdot 17, \qquad \varphi(1700) = 640, \qquad \mathrm{ord}_{1700}(7) = \mathrm{lcm}(2, 4, 16) = 16,
+\]
+splitting $(\mathbb{Z}/1700\mathbb{Z})^{\times}$ into $640 / 16 = 40$ orbits of length $16$. Out of all $40$ orbits, $39$ contain a zero of $P_{f_{\psi}}(-u/1700)$ ($1$ via $u = 1$, $1$ via $u = 1699$, and $37$ via sporadic zeros), and a single orbit---with minimal positive representative $b = 121$---is completely zero-free. Choosing $c = -156681 = -829 \cdot 189$ and $a = 11152 = 1 + 59 \cdot 189$ (since $11152(-1700) - 121(-156681) = -18958400 + 18958401 = 1$) gives $\gamma_{\min}^{\mathrm{abs}} = \bigl(\begin{smallmatrix} 11152 & 121 \\ -156681 & -1700 \end{smallmatrix}\bigr) \in \Gamma_1(189)$, whose sixteen exact nonzero orbit values are listed in Table 3.
+
+\begin{table}[htbp]
+\centering
+\caption{The unique zero-free multiplicative $7$-orbit of length $16$ at the absolute minimal denominator $d = -1700$, generated by $\gamma_{\min}^{\mathrm{abs}} 0 = -121/1700$. (At $k = -1, -2$, $3 P_{f_{\psi}}(-7^k \cdot 121/1700)/\Omega$ equals $-4 - 2\omega$ and $-1 + 4\omega$, and satisfies $\equiv -1 - 2\omega \pmod{3\mathbb{Z}[\omega]}$ for all $k \le -1$.)}\label{tab:t3}
+{\footnotesize\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{@{}cccccccc@{}}
+\toprule
+$j$ & $u_j = 7^j \cdot 121 \bmod 1700$ & $P_{f_{\psi}}(-u_j / 1700) / \Omega$ & $N_{K/\mathbb{Q}}$ & $j$ & $u_j = 7^j \cdot 121 \bmod 1700$ & $P_{f_{\psi}}(-u_j / 1700) / \Omega$ & $N_{K/\mathbb{Q}}$ \\
+\midrule
+$0$ & $121$ & $-1 - \omega$ & $1$ & $8$ & $321$ & $-2 - \omega$ & $3$ \\
+$1$ & $847$ & $-1 - 2\omega$ & $3$ & $9$ & $547$ & $-1 - 2\omega$ & $3$ \\
+$2$ & $829$ & $-\omega$ & $1$ & $10$ & $429$ & $1 - \omega$ & $3$ \\
+$3$ & $703$ & $-1 - \omega$ & $1$ & $11$ & $1303$ & $-\omega$ & $1$ \\
+$4$ & $1521$ & $-\omega$ & $1$ & $12$ & $621$ & $1 - \omega$ & $3$ \\
+$5$ & $447$ & $-1 - \omega$ & $1$ & $13$ & $947$ & $-\omega$ & $1$ \\
+$6$ & $1429$ & $-2 - \omega$ & $3$ & $14$ & $1529$ & $-1 - \omega$ & $1$ \\
+$7$ & $1503$ & $-1 - \omega$ & $1$ & $15$ & $503$ & $-\omega$ & $1$ \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\begin{proof}[Proof of Theorem 1.4(1) and the counterexample part of Theorem 1.4(2)]
+For $\gamma_{\min}^+$, $\det(\gamma_{\min}^+) = 1$, $189 \mid 7749$, $189 \mid (190 - 1)$, and $189 \mid (2080 - 1)$, so $\gamma_{\min}^+ \in \Gamma_1(189)$. For each $k \ge 0$, writing $k = 12q + j$ ($0 \le j \le 11$) and using $7^{12} \equiv 1 \pmod{2080}$ gives $7^k \cdot 51 / 2080 \equiv u_j / 2080 \pmod{\mathbb{Z}}$, so $1$-periodicity and convergent evaluation of $3 P_{f_{\psi}}(u_j / 2080)$ via Theorem 1.3(1) yield the twelve nonzero multiples of $\Omega$ in Table 2. For $k < 0$, since $7 \nmid 51$, the reduced denominator of $51 / (2080 \cdot 7^{\lvert k \rvert})$ is $2080 \cdot 7^{\lvert k \rvert}$, which is divisible by $7$, so $P_{f_{\psi}}(7^k \cdot 51/2080) \ne 0$ by Theorem 1.3(2). By Theorem 1.1(1) and $\Omega \ne 0$, $I_{f_{\psi}}(7, k; 51/2080) \ne 0$ for every $k \in \mathbb{Z}$.
+
+For the infinite family $\gamma_m := T^m \gamma_{\min}^+ = \bigl(\begin{smallmatrix} 190 + 7749 m & 51 + 2080 m \\ 7749 & 2080 \end{smallmatrix}\bigr)$ ($m \in \mathbb{Z}$), clearly $\gamma_m \in \Gamma_1(189)$ and the cusps $\gamma_m 0 = m + 51/2080$ are pairwise distinct. Set $b_m = 51 + 2080 m$. For $k \ge 0$, $7^k b_m \equiv 7^k \cdot 51 \pmod{2080}$, so $P_{f_{\psi}}(7^k \gamma_m 0) = P_{f_{\psi}}(7^k \cdot 51/2080) \ne 0$. For $k = -s < 0$ ($s \ge 1$), there are two cases: if $7^s \mid b_m$, write $b_m = 7^s w$ with $w \in \mathbb{Z}$; since $7^{12} \equiv 1 \pmod{2080}$ and $b_m \equiv 51 \pmod{2080}$, we have $w \equiv 7^{11 s} \cdot 51 \pmod{2080}$, so $P_{f_{\psi}}(7^{-s} \gamma_m 0) = P_{f_{\psi}}(w/2080) = P_{f_{\psi}}(u_{11 s \bmod 12} / 2080) \ne 0$ by Table 2; if $7^s \nmid b_m$, then $7$ divides the reduced denominator of $b_m / (2080 \cdot 7^s)$, so $P_{f_{\psi}}(7^{-s} \gamma_m 0) \ne 0$ by Theorem 1.3(2). (Note that $7^s \mid (51 + 2080 m)$ does occur for every $s \ge 1$ along a unique residue class $m \bmod 7^s$, e.g., $m = 3$ gives $b_3 = 6291$ while $m = 5$ gives $b_5 = 10451 = 7 \cdot 1493$, where $P_{f_{\psi}}(1493/2080) = \Omega \ne 0$ is the $j = 11$ entry of Table 2.)
+
+For the second split factor $\overline{\varpi} = -2 - 3\omega$ and $\gamma_{\min}^- = \bigl(\begin{smallmatrix} 190 & -51 \\ -7749 & 2080 \end{smallmatrix}\bigr) \in \Gamma_1(189)$, substituting $f_{\overline{\psi}}(\tau) = \overline{f_{\psi}(-\overline{\tau})}$ directly into the definition of $I_{f_{\overline{\psi}}}$ yields
+\[
+I_{f_{\overline{\psi}}}(7, k; -r) = \int_0^{\infty} i\,\overline{f_{\psi}(i 7^k y) - f_{\psi}(7^k(r + iy))}\,dy = -\,\overline{I_{f_{\psi}}(7, k; r)},
+\]
+so $I_{f_{\overline{\psi}}}(7, k; -51/2080) = -\overline{I_{f_{\psi}}(7, k; 51/2080)} \ne 0$ for every $k \in \mathbb{Z}$.
+
+The exact same argument verifies $\gamma_{\min}^{\mathrm{abs}} \in \Gamma_1(189)$ and $I_{f_{\psi}}(7, k; -121/1700) \ne 0$ for all $k \in \mathbb{Z}$ via the sixteen nonzero entries of Table 3 (for $k \ge 0$, using $7^{16} \equiv 1 \pmod{1700}$) and Theorem 1.3(2) (for $k < 0$, since $7 \nmid 121$). Together with Theorem 1.2, this proves the unconditional negative answer to Question 495980 \cite{yhb25}.
+\end{proof}
+
+\subsection{Exhaustive Vanishing for \texorpdfstring{$\lvert d \rvert < 1700$}{|d| < 1700} and \texorpdfstring{$0 < d < 2080$}{0 < d < 2080}}
+
+\begin{proof}[Proof of the optimality part of Theorem 1.4(2)]
+Let $\gamma = \bigl(\begin{smallmatrix} a & b \\ c & d \end{smallmatrix}\bigr) \in \Gamma_1(189)$, so $d = 1 + 189t$ for some $t \in \mathbb{Z}$. The condition $\lvert d \rvert < 1700$ selects $t \in \{-8, -7, \dots, 8\}$, and the condition $0 < d < 2080$ selects $t \in \{0, 1, \dots, 10\}$; their union is the set of $19$ values $-8 \le t \le 10$.
+
+For $t = 0$, $d = 1$ and $\gamma 0 = b \in \mathbb{Z}$, so $I_{f_{\psi}}(7, 0; b) = 0$ by $1$-periodicity. For each of the remaining $18$ nonzero integers $t \in [-8, 10] \setminus \{0\}$, we have $\lvert d \rvert \ge 188$, $\gcd(b, d) = 1$ (so $b \ne 0$), and $b = 7^e b_0$ with $\gcd(b_0, \lvert d \rvert) = 1$. By $1$-periodicity, it suffices to exhibit for every multiplicative $\langle 7 \rangle$-orbit $\mathcal{O} \subset (\mathbb{Z}/\lvert d \rvert\mathbb{Z})^{\times}$ a representative $w \in \mathcal{O}$ ($1 \le w < \lvert d \rvert$) with $P_{f_{\psi}}(w/d) = 0$: then $7^j b_0 \equiv w \pmod{\lvert d \rvert}$ for some $j \ge 0$ implies $P_{f_{\psi}}(7^{j - e} b/d) = P_{f_{\psi}}(w/d) = 0$, hence $I_{f_{\psi}}(7, j - e; \gamma 0) = 0$.
+
+By Lemma 5.1, the orbit containing $1$ and the orbit containing $\lvert d \rvert - 1 \equiv -1 \pmod{\lvert d \rvert}$ always vanish automatically. For seven of the eighteen levels---namely $t = 2$ ($d = 379$, where $7$ is a primitive root modulo the prime $379$) and the six indices $t \in \{-8, -6, -4, -3, -1, 6\}$, which give $d \in \{-1511, -1133, -755, -566, -188, 1135\}$ (where $\mathrm{ord}_{\lvert d \rvert}(7) = \varphi(\lvert d \rvert)/2$ and $-1 \notin \langle 7 \rangle$, so $\langle -1, 7 \rangle = (\mathbb{Z}/\lvert d \rvert\mathbb{Z})^{\times}$)---there are no remaining orbits at all. For each of the other eleven levels $t \in \{-7, -5, -2, 1, 3, 4, 5, 7, 8, 9, 10\}$, decomposing $(\mathbb{Z}/\lvert d \rvert\mathbb{Z})^{\times}$ into explicit cyclic factors by the Chinese remainder theorem identifies all $85$ orbits outside $\langle -1, 7 \rangle$, and each possesses an explicit short-continued-fraction representative $w$ for which the convergent sum of $M_{189}$ in Theorem 1.3(1) equals $(0, 0) \in \mathbb{Z}[\omega]$ (summarized across all $-11 \le t \le 11$ in Table 4). Hence every $\gamma \in \Gamma_1(189)$ with $\lvert d \rvert < 1700$ or $0 < d < 2080$ admits an integer $k$ with $I_{f_{\psi}}(7, k; \gamma 0) = 0$.
+\end{proof}
+
+\begin{table}[htbp]
+\centering
+\caption{Exhaustive classification of all multiplicative $\langle 7 \rangle$-orbits on $(\mathbb{Z}/\lvert d \rvert\mathbb{Z})^{\times}$ across $d = 1 + 189t$ for $-11 \le t \le 11$. Note that even across the full range $\lvert d \rvert < 2080$, the sole failing level is $d = -1700$ (with a single zero-free orbit out of $40$).}\label{tab:t4}
+{\scriptsize\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}ccccccccc@{}}
+\toprule
+$t$ & $d = 1 + 189t$ & $\varphi(\lvert d \rvert)$ & $\mathrm{ord}_{\lvert d \rvert}(7)$ & Orbits & $+1$ orbit & $-1$ orbit & Sporadic zero & Zero-free \\
+\midrule
+$-11$ & $-2078$ & $1038$ & $519$ & $2$ & $1$ & $1$ & $0$ & $0$ \\
+$-10$ & $-1889$ & $1888$ & $1888$ & $1$ & $1$ & $0$ & $0$ & $0$ \\
+$-9$ & $-1700$ & $640$ & $16$ & $40$ & $1$ & $1$ & $37$ & $1$ \\
+$-8$ & $-1511$ & $1510$ & $755$ & $2$ & $1$ & $1$ & $0$ & $0$ \\
+$-7$ & $-1322$ & $660$ & $44$ & $15$ & $1$ & $0$ & $14$ & $0$ \\
+$-6$ & $-1133$ & $1020$ & $510$ & $2$ & $1$ & $1$ & $0$ & $0$ \\
+$-5$ & $-944$ & $464$ & $58$ & $8$ & $1$ & $1$ & $6$ & $0$ \\
+$-4$ & $-755$ & $600$ & $300$ & $2$ & $1$ & $1$ & $0$ & $0$ \\
+$-3$ & $-566$ & $282$ & $141$ & $2$ & $1$ & $1$ & $0$ & $0$ \\
+$-2$ & $-377$ & $336$ & $84$ & $4$ & $1$ & $1$ & $2$ & $0$ \\
+$-1$ & $-188$ & $92$ & $46$ & $2$ & $1$ & $1$ & $0$ & $0$ \\
+$0$ & $+1$ & $1$ & $1$ & $1$ & $1$ & $0$ & $0$ & $0$ \\
+$+1$ & $+190$ & $72$ & $12$ & $6$ & $1$ & $1$ & $4$ & $0$ \\
+$+2$ & $+379$ & $378$ & $378$ & $1$ & $1$ & $0$ & $0$ & $0$ \\
+$+3$ & $+568$ & $280$ & $70$ & $4$ & $1$ & $0$ & $3$ & $0$ \\
+$+4$ & $+757$ & $756$ & $189$ & $4$ & $1$ & $1$ & $2$ & $0$ \\
+$+5$ & $+946$ & $420$ & $30$ & $14$ & $1$ & $0$ & $13$ & $0$ \\
+$+6$ & $+1135$ & $904$ & $452$ & $2$ & $1$ & $1$ & $0$ & $0$ \\
+$+7$ & $+1324$ & $660$ & $110$ & $6$ & $1$ & $0$ & $5$ & $0$ \\
+$+8$ & $+1513$ & $1408$ & $176$ & $8$ & $1$ & $1$ & $6$ & $0$ \\
+$+9$ & $+1702$ & $792$ & $198$ & $4$ & $1$ & $1$ & $2$ & $0$ \\
+$+10$ & $+1891$ & $1800$ & $60$ & $30$ & $1$ & $1$ & $28$ & $0$ \\
+$+11$ & $+2080$ & $768$ & $12$ & $64$ & $1$ & $1$ & $54$ & $8$ \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+Table 4 makes the heuristic explanation transparent: because $P_{f_{\psi}}(u/d)/\Omega$ takes values of very small norm in the discrete lattice $\mathbb{Z}[\omega]$ (clustered tightly around $0$), each individual element of a coset has a substantial probability of hitting $0 \in \mathbb{Z}[\omega]$. When $\mathrm{ord}_{\lvert d \rvert}(7)$ is large (typically of order $\varphi(\lvert d \rvert)$), a zero-free orbit is overwhelmingly unlikely (and excluded outright whenever $\langle -1, 7 \rangle = (\mathbb{Z}/\lvert d \rvert\mathbb{Z})^{\times}$); only when $d = 1 + 189t$ has an unusually smooth Carmichael exponent $\lambda(\lvert d \rvert)$ making $\mathrm{ord}_{\lvert d \rvert}(7) \in \{12, 16\}$ small while $\varphi(\lvert d \rvert)/\mathrm{ord}_{\lvert d \rvert}(7) \in \{40, 64\}$ is large---first at $d = -1700$ and $d = 2080$---does a coset avoid $0$ altogether, while the $3$-adic coboundary of Theorem 1.3(2) simultaneously blocks escape through negative exponents $k < -v_7(b)$.
+
+\section{General Weight-2 Newforms: The Level-11 Counterexample}
+
+In \cite{yhb25}, yhb also asked whether oldform period vanishing holds for general weight-$2$ newforms. The smallest level supporting a nonzero weight-$2$ cusp form is $N = 11$, where $S_2(\Gamma_0(11)) = S_2^{\mathrm{new}}(\Gamma_0(11))$ is one-dimensional and spanned by
+\[
+f_{11}(\tau) := \eta(\tau)^2\,\eta(11\tau)^2 = q \prod_{n = 1}^{\infty} (1 - q^n)^2 (1 - q^{11n})^2 = \sum_{n = 1}^{\infty} c_n q^n, \qquad q = e^{2\pi i \tau},
+\]
+associated to the isogeny class of elliptic curves of conductor $11$ studied by Mazur and Swinnerton-Dyer \cite{MSD74}, Mazur \cite{Maz77}, and Cremona \cite{Cre97}. The initial Fourier coefficients are $c_1 = 1$, $c_2 = -2$, $c_3 = -1$, $c_4 = 2$, $c_5 = 1$, $c_6 = 2$, $c_7 = -2$, $c_8 = 0$, $c_9 = -2$, $c_{10} = -2$, $c_{11} = 1$.
+
+\subsection{Modularity, Exact Level 11, and Strict Positivity of \texorpdfstring{$\Omega_{11}^{\pm}$}{Omega\_11\^{}+-}}
+
+\begin{proposition}[Self-contained newform and period properties of $f_{11}$]\leavevmode
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2.2em]
+\item The function $f_{11}$ is a normalized weight-$2$ newform in $S_2^{\mathrm{new}}(\Gamma_0(11))$ of exact minimal level $11$ (with principal Dirichlet character $\chi_{11}^{(0)}$ modulo $11$), nowhere vanishing on $\mathcal{H}$, and satisfies the Atkin--Lehner equation $f_{11}(-1/(11\tau)) = -11\tau^2 f_{11}(\tau)$.
+\item Both real periods $\Omega_{11}^+ := 5 L(f_{11}, 1) = 10\pi \int_0^{\infty} \mathrm{Re}\,f_{11}(iy)\,dy$ and $\Omega_{11}^- := \mathrm{Im}\,P_{f_{11}}(1/3)$ are strictly positive (numerically $\Omega_{11}^+ \approx 1.2692093043$ and $\Omega_{11}^- \approx 1.4588166169$).
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(1) For $\tau \in \mathcal{H}$, $\lvert q \rvert = e^{-2\pi\,\mathrm{Im}(\tau)} < 1$, so the infinite product $\prod_{n \ge 1} (1 - q^n)$ converges locally uniformly to a nowhere-zero holomorphic function on $\mathcal{H}$. By Euler's pentagonal number theorem (a direct specialization of Jacobi's triple product identity),
+\[
+\prod_{n = 1}^{\infty} (1 - q^n) = \sum_{m \in \mathbb{Z}} (-1)^m q^{m(3m - 1)/2},
+\]
+identifying $\eta(\tau)$ up to $e^{\pi i \tau / 12}$ with the two-variable Jacobi theta function $\vartheta_2(\frac{1}{2} - \frac{\tau}{2}, 3\tau)$ and expressing $c_n$ as the finite pentagonal convolution $c_n = \sum_{j = 0}^{\lfloor (n - 1)/11 \rfloor} d_{n - 1 - 11j} d_j$, where $\prod_{m \ge 1} (1 - q^m)^2 = \sum_{k \ge 0} d_k q^k$. Applying the functional equation of $\vartheta_2$ yields $\eta(-1/\tau)^2 = -i\tau\,\eta(\tau)^2$ on $\mathcal{H}$ (with the branch fixed on the positive imaginary axis $\tau = iy$, where $\eta(iy) > 0$ and $-i(iy) = y > 0$), together with $\eta(\tau + 1)^2 = e^{\pi i / 6} \eta(\tau)^2$. Substituting $11\tau$ and $\tau$ immediately gives the Atkin--Lehner identity
+\[
+\begin{aligned}
+f_{11}(-1/(11\tau)) &= \eta(-1/(11\tau))^2 \eta(-1/\tau)^2 \\
+&= (-11i\tau)(-i\tau)\,\eta(11\tau)^2 \eta(\tau)^2 = -11\tau^2 f_{11}(\tau).
+\end{aligned}
+\]
+On $\Gamma_0(11)$, which has index $12$ in $\mathrm{SL}_2(\mathbb{Z})$, tracking the twelfth-root-of-unity multiplier of $\eta^2$ across the generators of $\Gamma_0(11)$ shows that the multipliers of $\eta(\gamma \tau)^2$ and $\eta(11\gamma \tau)^2 = \eta(\gamma_{11}(11\tau))^2$ (where $\gamma = \bigl(\begin{smallmatrix} a & b \\ 11c & d \end{smallmatrix}\bigr)$ and $\gamma_{11} = \bigl(\begin{smallmatrix} a & 11b \\ c & d \end{smallmatrix}\bigr)$) cancel identically: for instance on $T$, $e^{\pi i/6} e^{11\pi i/6} = e^{2\pi i} = 1$, and similarly on each Schreier generator. Thus $f_{11}$ is weight-$2$ invariant on $\Gamma_0(11)$. Because $11$ is prime, every $\gamma \in \mathrm{SL}_2(\mathbb{Z})$ belongs either to $\Gamma_0(11)$ (cusp $i\infty$, where $f_{11}(\tau) = O(e^{-2\pi\,\mathrm{Im}(\tau)})$) or to $\Gamma_0(11) S T^m$ for some $0 \le m \le 10$ (cusp $0$, where $(f_{11} \vert_2 S)(\tau) = -\frac{1}{11} f_{11}(\tau/11) = O(e^{-(2\pi/11)\,\mathrm{Im}(\tau)})$), proving exponential decay at all cusps.
+
+To show $\dim_{\mathbb{C}} S_2(\Gamma_0(11)) = 1$, let $h \in S_2(\Gamma_0(11))$ be arbitrary. Since $f_{11}$ never vanishes on $\mathcal{H}$, the quotient $Q(\tau) = h(\tau)/f_{11}(\tau)$ is holomorphic and $\Gamma_0(11)$-invariant on $\mathcal{H}$. As $\mathrm{Im}(\tau) \to \infty$, $h(\tau) = \sum_{n \ge 1} b_n(h) q^n$ and $f_{11}(\tau) = q(1 + O(q))$ give $\lim_{\mathrm{Im}(\tau) \to \infty} Q(\tau) = b_1(h)$, while at cusp $0$, $(h \vert_2 W_{11})(\tau) = \sum_{n \ge 1} \widetilde{b}_n(h) q^n$ and $(f_{11} \vert_2 W_{11})(\tau) = -f_{11}(\tau) = -q(1 + O(q))$ also give a finite limit $\lim_{\mathrm{Im}(\tau) \to \infty} Q(-1/(11\tau)) = -\widetilde{b}_1(h)$. Since $\Gamma_0(11) \backslash \mathcal{H}$ is covered by twelve translates of the standard fundamental domain $\{\lvert \mathrm{Re}(\tau) \rvert \le 1/2, \lvert \tau \rvert \ge 1\}$, $Q$ is bounded and attains its supremum modulus either at an interior point of $\mathcal{H}$ or as a removable holomorphic value at $q = 0$ on one of the two cusp disks, so the maximum modulus principle forces $Q(\tau) \equiv b_1(h)$ and $h = b_1(h)\,f_{11}$. Applying this to the Hecke transforms $T_q f_{11} \in S_2(\Gamma_0(11))$ ($q \ne 11$ prime) and $U_{11} f_{11} \in S_2(\Gamma_0(11))$ gives $T_q f_{11} = c_q f_{11}$ and $U_{11} f_{11} = c_{11} f_{11}$, proving full normalized Hecke eigenform multiplicativity. Finally, the only proper divisor of $11$ is $M = 1$; any normalized eigenform $g \in S_2(\mathrm{SL}_2(\mathbb{Z}))$ lies in $S_2(\Gamma_0(11))$, so $g = f_{11}$, contradicting $g(i) = i^2 g(i) = -g(i)$ since $f_{11}(i) > 0$.
+
+(2) For every $y > 0$, $e^{-2\pi y} > 0$ and every factor $1 - e^{-2\pi m y}$ lies in $(0, 1)$, so $f_{11}(iy) \in (0, \infty)$ is real, continuous, strictly positive, and integrable on $(0, \infty)$; thus $\Omega_{11}^+ = 10\pi \int_0^{\infty} f_{11}(iy)\,dy > 0$.
+
+For $\Omega_{11}^- = \mathrm{Im}\,P_{f_{11}}(1/3)$, let $\chi_{-3}(n) = (\frac{n}{3}) \in \{0, 1, -1\}$ and form the quadratic twist
+\[
+g_3(\tau) := \frac{f_{11}(\tau + 1/3) - f_{11}(\tau + 2/3)}{i\sqrt{3}} = \sum_{n = 1}^{\infty} c_n \chi_{-3}(n)\,e^{2\pi i n \tau}.
+\]
+Since $f_{11}(iy)$ and $c_n$ are real, $f_{11}(2/3 + iy) = f_{11}(-1/3 + iy) = \overline{f_{11}(1/3 + iy)}$, whence $\mathrm{Im}\,f_{11}(1/3 + iy) = \frac{\sqrt{3}}{2} g_3(iy)$ and $\Omega_{11}^- = \pi\sqrt{3} \int_0^{\infty} g_3(iy)\,dy$. Using $W_{11}(f_{11}) = -f_{11}$ and the matrix $\bigl(\begin{smallmatrix} 4 & -1 \\ 11 & -3 \end{smallmatrix}\bigr) \in \Gamma_0(11)$ (via $\frac{i}{99 u} + \frac{1}{3} = \frac{11 i u - 1/3}{33 i u}$ and its conjugate at $+2/3$), one checks directly that $g_3(i/(99 u)) = +99 u^2 g_3(iu)$ for all $u > 0$. Splitting the integral at $y_{99} = 1/\sqrt{99}$ with $q_{99} = e^{-2\pi / \sqrt{99}} \in (0.531, 0.532)$ gives
+\[
+\Omega_{11}^- = 2\pi\sqrt{3} \int_{y_{99}}^{\infty} g_3(iu)\,du = \sqrt{3} \sum_{n = 1}^{\infty} \frac{c_n \chi_{-3}(n)}{n}\,q_{99}^n.
+\]
+The first five terms ($c_1 = 1, c_2 = -2, c_3 = -1, c_4 = 2, c_5 = 1$, with $\chi_{-3} = (1, -1, 0, 1, -1)$) sum to $q_{99} + q_{99}^2 + \frac{1}{2} q_{99}^4 - \frac{1}{5} q_{99}^5 > 0.84$, while the elementary pentagonal bound $\lvert c_n \rvert \le 4n^2$ bounds the entire tail $\sum_{n \ge 6} 4n q_{99}^n$ by less than $0.12 < 0.84$, proving $\Omega_{11}^- > 0$.
+\end{proof}
+
+\subsection{The \texorpdfstring{$X_0(11)$}{X\_0(11)} Manin Table and Exact Three-Value Oldform Trajectory}
+
+For $g = \bigl(\begin{smallmatrix} a & b \\ c & d \end{smallmatrix}\bigr) \in \mathrm{SL}_2(\mathbb{Z})$, the modular symbol $\xi_{11}(g) := 2\pi i \int_{g(0)}^{g(i\infty)} f_{11}(\tau)\,d\tau$ depends only on the point $(c : d) \in \mathbb{P}^1(\mathbb{Z}/11\mathbb{Z})$ (twelve points in total) and satisfies:
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2.2em]
+\item $\xi_{11}(0 : 1) = -L(f_{11}, 1) = -\frac{1}{5}\Omega_{11}^+$ and $\mathrm{Im}\,\xi_{11}(1 : 4) = \mathrm{Im}\,\xi_{11}(3 : 1) = \mathrm{Im}\,P_{f_{11}}(1/3) = \Omega_{11}^-$;
+\item complex-conjugation reflection $\xi_{11}(-c : d) = \overline{\xi_{11}(c : d)}$ (since $c_n \in \mathbb{R}$);
+\item Manin's $S$ and $U$ relations $\xi_{11}(c : d) + \xi_{11}(-d : c) = 0$ and $\xi_{11}(c : d) + \xi_{11}(d : -c - d) + \xi_{11}(-c - d : c) = 0$;
+\item Merel's $H_2$ relation from $T_2 f_{11} = c_2 f_{11} = -2 f_{11}$:
+\end{enumerate}
+\[
+\xi_{11}(c : 2d) + \xi_{11}(2c : d) + \xi_{11}(c + d : 2d) + \xi_{11}(2c : c + d) = -2\,\xi_{11}(c : d).
+\]
+
+Solving these elementary equations yields all twelve Manin symbols of $f_{11}$ \cite{Cre97,Man72,MSD74} in closed form (Table 5). Note that the plus-coordinate $a(c : d) \in \mathbb{Z}$ defined by $\mathrm{Re}\,\xi_{11}(c : d) = \frac{a(c : d)}{10}\Omega_{11}^+$ satisfies Mazur's $5$-adic Eisenstein coboundary $a(c : d) \equiv 2(\mathbf{1}_{11 \mid d} - \mathbf{1}_{11 \mid c}) \pmod{5}$ \cite{Maz77}, which alone forces $\mathrm{Re}\,P_{f_{11}}(r) \in (-\frac{1}{5} + \frac{1}{2}\mathbb{Z})\Omega_{11}^+$---and hence $P_{f_{11}}(r) \ne 0$---for every rational $r$ with $11 \mid \mathrm{den}(r)$.
+
+\begin{table}[htbp]
+\centering
+\caption{Complete table of the twelve Manin symbols $\xi_{11}(c : d)$ of $f_{11} \in S_2^{\mathrm{new}}(\Gamma_0(11))$ on $\mathbb{P}^1(\mathbb{Z}/11\mathbb{Z})$.}\label{tab:t5}
+{\footnotesize\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{@{}ccccccccccccc@{}}
+\toprule
+$(c : d)$ & $(0:1)$ & $(1:0)$ & $(1:1)$ & $(1:2)$ & $(1:3)$ & $(1:4)$ & $(1:5)$ & $(1:6)$ & $(1:7)$ & $(1:8)$ & $(1:9)$ & $(1:10)$ \\
+\midrule
+$10\,\mathrm{Re}\,\xi_{11} / \Omega_{11}^+$ & $-2$ & $+2$ & $0$ & $+10$ & $+5$ & $-5$ & $-10$ & $-10$ & $-5$ & $+5$ & $+10$ & $0$ \\
+$\mathrm{Im}\,\xi_{11} / \Omega_{11}^-$ & $0$ & $0$ & $0$ & $0$ & $+1$ & $+1$ & $0$ & $0$ & $-1$ & $-1$ & $0$ & $0$ \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\begin{proof}[Proof of Theorem 1.4(3)]
+First, $\gamma_{11} = \bigl(\begin{smallmatrix} 23 & 5 \\ 55 & 12 \end{smallmatrix}\bigr)$ satisfies $23 \cdot 12 - 5 \cdot 55 = 276 - 275 = 1$, $11 \mid 55$, $11 \mid (23 - 1)$, and $11 \mid (12 - 1)$, so $\gamma_{11} \in \Gamma_1(11)$ with $\gamma_{11} 0 = 5/12$.
+
+\emph{Case 1: $k \ge 0$.} The continued fraction $5/12 = [0; 2, 2, 2]$ has convergents $0/1$, $1/2$, $2/5$, $5/12$, so Table 5 gives
+\[
+\begin{aligned}
+P_{f_{11}}(5/12) &= \xi_{11}(2 : 1) + \xi_{11}(5 : -2) + \xi_{11}(12 : 5) \\
+&= \xi_{11}(1 : 6) + \xi_{11}(1 : 4) + \xi_{11}(1 : 5) = -\tfrac{5}{2}\Omega_{11}^+ + i\Omega_{11}^-.
+\end{aligned}
+\]
+Since $11 \equiv -1 \pmod{12}$, we have $5 \cdot 11^k \equiv (-1)^k \cdot 5 \pmod{12}$. For even $k \ge 0$, $1$-periodicity yields $P_{f_{11}}(5 \cdot 11^k / 12) = P_{f_{11}}(5/12) = -\frac{5}{2}\Omega_{11}^+ + i\Omega_{11}^-$. For odd $k \ge 0$, $1$-periodicity and real Fourier coefficients yield $P_{f_{11}}(5 \cdot 11^k / 12) = P_{f_{11}}(-5/12) = \overline{P_{f_{11}}(5/12)} = -\frac{5}{2}\Omega_{11}^+ - i\Omega_{11}^-$.
+
+\emph{Case 2: $k = -m < 0$ ($m \ge 1$).} Because $11 \equiv 1 \pmod{5}$, we have $12 \cdot 11^m \equiv 2 \pmod{5}$ for every $m \ge 1$, so $12 \cdot 11^m = 5 a_1 + 2$ for an integer $a_1 \ge 26$. Consequently, $5 / (12 \cdot 11^m) = [0; a_1, 2, 2]$ has uniformly length three with convergents $0/1$, $1/a_1$, $2/(2a_1 + 1)$, and $5/(5a_1 + 2) = 5/(12 \cdot 11^m)$. Modulo $11$, $5a_1 + 2 = 12 \cdot 11^m \equiv 0 \pmod{11}$ forces $a_1 \equiv -2 \cdot 5^{-1} \equiv 4 \pmod{11}$ and $2a_1 + 1 \equiv 9 \pmod{11}$ independently of $m \ge 1$. Telescoping via Table 5 yields, for every $m \ge 1$,
+\[
+\begin{aligned}
+P_{f_{11}}\bigl(5/(12 \cdot 11^m)\bigr) &= \xi_{11}(4 : 1) + \xi_{11}(9 : -4) + \xi_{11}(0 : 9) \\
+&= \xi_{11}(1 : 3) + \xi_{11}(1 : 2) + \xi_{11}(0 : 1) = \tfrac{13}{10}\Omega_{11}^+ + i\Omega_{11}^-.
+\end{aligned}
+\]
+(Notice the exact $m$-independence across all negative exponents $k \le -1$.) Since $\Omega_{11}^+ > 0$ (Proposition 6.1(2)), the real part of $P_{f_{11}}(5 \cdot 11^k / 12)$ equals $-\frac{5}{2}\Omega_{11}^+ < 0$ for $k \ge 0$ and $+\frac{13}{10}\Omega_{11}^+ > 0$ for $k < 0$ (and the imaginary part $\pm \Omega_{11}^-$ is simultaneously nonzero for all $k \in \mathbb{Z}$). By Theorem 1.1(1), $I_{f_{11}}(11, k; 5/12) \ne 0$ for every $k \in \mathbb{Z}$.
+\end{proof}
+
+\section{Formal Verification in Lean 4}
+
+The entire development---from the Euclidean arithmetic of $\mathbb{Z}[\omega]$, Jacobi sums, and Eisenstein cubic reciprocity to two-dimensional theta modularity, exact-level newform proofs, Atkin--Lehner functional equations, period nonvanishing, twisted Manin symbols, the $3$-adic Eisenstein coboundary, the sharp counterexamples and exhaustive optimality on $\Gamma_1(189)$, and the general weight-$2$ newform counterexample on $\Gamma_1(11)$---is formalized in Lean 4 using Mathlib's two-variable Jacobi theta and complex analysis library in the self-contained 7,829-line module \texttt{Mathoverflow495980.lean}. Every exported theorem depends solely on the three standard kernel axioms \texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound}, with no unproved assumptions and no reflection-based proof steps.
+
+Table 6 records, in ascending line order, the principal definitions and all twenty-two exported theorems of \texttt{Mathoverflow495980.lean}.
+
+\begin{table}[htbp]
+\centering
+\caption{Principal definitions and exported theorems in \texttt{Mathoverflow495980.lean}.}\label{tab:t6}
+{\scriptsize\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}llr@{}}
+\toprule
+Mathematical object or theorem & Lean 4 declaration & Line \\
+\midrule
+Split prime factor in $K = \mathbb{Q}(\sqrt{-3})$ & \texttt{IsSplitPrimeFactor} & \texttt{\#L87} \\
+CM curve Hecke character of exact conductor & \texttt{IsCMCurveHeckeCharacter} & \texttt{\#L128} \\
+Hecke theta series coefficients & \texttt{IsHeckeThetaCoeffs} & \texttt{\#L146} \\
+Weight-$2$ cusp form on $\Gamma_0(N)$ & \texttt{IsWeightTwoCuspForm} & \texttt{\#L197} \\
+Weight-$2$ newform of exact minimal level $N$ & \texttt{IsWeightTwoNewform} & \texttt{\#L224} \\
+Oldform cusp period $I_f(p, k; r)$ & \texttt{oldformCuspPeriod} & \texttt{\#L237} \\
+Explicit Hecke character $\psi$ at $p = 7$ & \texttt{heckeChar7} & \texttt{\#L297} \\
+Weight-$2$ CM newform $f_{\psi}$ of level $189$ & \texttt{heckeTheta7} & \texttt{\#L318} \\
+Fundamental CM period $\Omega$ & \texttt{cmFundamentalPeriod} & \texttt{\#L328} \\
+Twisted Manin symbol table $M_{189}(c, d)$ & \texttt{maninSymbol189} & \texttt{\#L353} \\
+Counterexamples $\gamma_{\min}^+, \gamma_{\min}^-, \gamma_{\min}^{\mathrm{abs}}$ & \texttt{gammaMinPos} & \texttt{\#L372} \\
+Level-$11$ newform $f_{11} = \eta(\tau)^2 \eta(11\tau)^2$ & \texttt{newform11} & \texttt{\#L434} \\
+Split prime factors $\varpi, \overline{\varpi}$ of $7$ & \texttt{split\_prime\_seven\_factors} & \texttt{\#L1554} \\
+Cubic Nebentypus $\varepsilon_7$ and $\overline{\varepsilon_7}$ & \texttt{eps7\_cubic\_dirichlet\_char} & \texttt{\#L1559} \\
+Hecke character $\psi$ of $E_{\varpi}$ (Thm. 1.2(1)) & \texttt{heckeChar7\_cm\_curve\_character} & \texttt{\#L1589} \\
+Integral model $\mathcal{E}_{\varpi}$ for $\pi \nmid 3\varpi$ (Thm. 1.2(1)) & \texttt{heckeChar7\_minimal\_model\_all\_good\_primes} & \texttt{\#L1650} \\
+Conjugate character $\overline{\psi}$ on $E_{\overline{\varpi}}$ (Thm. 1.2(3)) & \texttt{heckeChar7Conj\_cm\_curve\_character} & \texttt{\#L1659} \\
+Hecke multiplicativity of $a_n$ (Sec. 2.3) & \texttt{heckeCoeff7\_multiplicative} & \texttt{\#L1695} \\
+Exact level-$189$ newform $f_{\psi}$ (Thm. 1.2(2)) & \texttt{heckeTheta7\_newform} & \texttt{\#L3303} \\
+Exact level-$189$ conjugate newform $f_{\overline{\psi}}$ (Thm. 1.2(3)) & \texttt{heckeTheta7Conj\_newform} & \texttt{\#L3309} \\
+Shift and $\Gamma_0(63)$ symmetry (Prop. 3.1(4)) & \texttt{heckeTheta7\_shift\_and\_gamma0\_63} & \texttt{\#L3319} \\
+Nonvanishing fundamental period $\Omega \ne 0$ (Thm. 1.2(4)) & \texttt{cmFundamentalPeriod\_ne\_zero} & \texttt{\#L3329} \\
+Integrability and contour limit (Thm. 1.1(1)) & \texttt{oldformCuspPeriod\_integrable\_and\_horizontal\_limit} & \texttt{\#L3785} \\
+Universal positive vanishing law (Thm. 1.1(2)) & \texttt{oldformCuspPeriod\_vanishes\_of\_power\_congruent\_one} & \texttt{\#L3844} \\
+Manin symbols and $3$-adic coboundary (Thm. 1.3(1)) & \texttt{heckeTheta7\_modular\_symbol\_and\_coboundary} & \texttt{\#L4710} \\
+Rational period $3$-adic dichotomy (Thm. 1.3(2)) & \texttt{heckeTheta7\_rational\_period\_dichotomy} & \texttt{\#L4802} \\
+Negative-$k$ law, finite-orbit test (Thm. 1.3(3)) & \texttt{heckeTheta7\_oldform\_zero\_period\_iff} & \texttt{\#L4864} \\
+Minimal $d > 0$ counterexample $\gamma_{\min}^+$ (Thm. 1.4(1)) & \texttt{heckeTheta7\_gammaMinPos\_all\_nonzero} & \texttt{\#L4998} \\
+Infinite family $T^m \gamma_{\min}^+$ (Thm. 1.4(1)) & \texttt{heckeTheta7\_infinite\_counterexample\_family} & \texttt{\#L5008} \\
+Conjugate split-factor disproof $\gamma_{\min}^-$ (Thm. 1.4(1)) & \texttt{heckeTheta7Conj\_gammaMinNeg\_all\_nonzero} & \texttt{\#L5045} \\
+Minimal $\lvert d \rvert$ and sharp optimality (Thm. 1.4(2)) & \texttt{heckeTheta7\_gammaMinAbs\_and\_sharp\_optimality} & \texttt{\#L5384} \\
+Newform $f_{11}$ and $\Omega_{11}^{\pm} > 0$ (Prop. 6.1) & \texttt{newform11\_is\_weight\_two\_newform} & \texttt{\#L7781} \\
+Three-value level-$11$ disproof $\gamma_{11}$ (Thm. 1.4(3)) & \texttt{newform11\_gamma11\_exact\_periods\_and\_disproof} & \texttt{\#L7792} \\
+Negative resolution of Question 495980 (Thm. 1.4) & \texttt{mathoverflow\_495980\_disproof} & \texttt{\#L7809} \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\begin{thebibliography}{99}
+
+\bibitem{AGR93}
+A. Ash, D. Ginzburg, and S. Rallis, \emph{Vanishing periods of cusp forms over modular symbols}, Math. Ann. \textbf{296} (1993), no. 4, 709--723, \url{https://doi.org/10.1007/BF01445131}.
+
+\bibitem{AL78}
+A. O. L. Atkin and W.-C. W. Li, \emph{Twists of newforms and pseudo-eigenvalues of $W$-operators}, Invent. Math. \textbf{48} (1978), no. 3, 221--243, \url{https://doi.org/10.1007/BF01390245}.
+
+\bibitem{Cre97}
+J. E. Cremona, \emph{Algorithms for Modular Elliptic Curves}, 2nd ed., Cambridge Univ. Press, Cambridge, 1997.
+
+\bibitem{DS05}
+F. Diamond and J. Shurman, \emph{A First Course in Modular Forms}, Grad. Texts in Math., vol. 228, Springer, New York, 2005, \url{https://doi.org/10.1007/978-0-387-27226-9}.
+
+\bibitem{GZ86}
+B. H. Gross and D. B. Zagier, \emph{Heegner points and derivatives of $L$-series}, Invent. Math. \textbf{84} (1986), no. 2, 225--320, \url{https://doi.org/10.1007/BF01388809}.
+
+\bibitem{IR90}
+K. Ireland and M. Rosen, \emph{A Classical Introduction to Modern Number Theory}, 2nd ed., Grad. Texts in Math., vol. 84, Springer, New York, 1990, \url{https://doi.org/10.1007/978-1-4757-2103-4}.
+
+\bibitem{Li75}
+W.-C. W. Li, \emph{Newforms and functional equations}, Math. Ann. \textbf{212} (1975), 285--315, \url{https://doi.org/10.1007/BF01344466}.
+
+\bibitem{Man72}
+Ju. I. Manin, \emph{Parabolic points and zeta-functions of modular curves}, Math. USSR-Izv. \textbf{6} (1972), no. 1, 19--64, \url{https://doi.org/10.1070/IM1972v006n01ABEH001867}.
+
+\bibitem{Maz77}
+B. Mazur, \emph{Modular curves and the Eisenstein ideal}, Publ. Math. Inst. Hautes \'Etudes Sci. \textbf{47} (1977), 33--186, \url{https://doi.org/10.1007/BF02684339}.
+
+\bibitem{MSD74}
+B. Mazur and P. Swinnerton-Dyer, \emph{Arithmetic of Weil curves}, Invent. Math. \textbf{25} (1974), 1--61, \url{https://doi.org/10.1007/BF01389997}.
+
+\bibitem{Mer94}
+L. Merel, \emph{Universal Fourier expansions of modular forms}, in \emph{On Artin's Conjecture for Odd $2$-Dimensional Representations}, Lecture Notes in Math., vol. 1585, Springer, Berlin, 1994, pp. 59--94, \url{https://doi.org/10.1007/BFb0074110}.
+
+\bibitem{Shi77}
+G. Shimura, \emph{On the periods of modular forms}, Math. Ann. \textbf{229} (1977), no. 3, 211--221, \url{https://doi.org/10.1007/BF01391466}.
+
+\bibitem{Sil94}
+J. H. Silverman, \emph{Advanced Topics in the Arithmetic of Elliptic Curves}, Grad. Texts in Math., vol. 151, Springer, New York, 1994, \url{https://doi.org/10.1007/978-1-4612-0851-8}.
+
+\bibitem{Sil09}
+J. H. Silverman, \emph{The Arithmetic of Elliptic Curves}, 2nd ed., Grad. Texts in Math., vol. 106, Springer, Dordrecht, 2009, \url{https://doi.org/10.1007/978-0-387-09494-6}.
+
+\bibitem{Ste82}
+G. Stevens, \emph{Arithmetic on Modular Curves}, Progr. Math., vol. 20, Birkh\"auser, Boston, 1982, \url{https://doi.org/10.1007/978-1-4684-9165-4}.
+
+\bibitem{yhb25}
+yhb, \emph{Zero periods of old modular forms}, MathOverflow Question 495980, June 10, 2025, \url{https://mathoverflow.net/questions/495980}.
+
+\end{thebibliography}
+
+\end{document}

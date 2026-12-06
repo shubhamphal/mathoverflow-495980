@@ -1,0 +1,240 @@
+version: "v0.4"
+
+project:
+  name: "mathoverflow-495980"
+  description: >
+    Complete Lean 4 and Mathlib formalization resolving MathOverflow Question 495980 (asked June
+    10, 2025 by yhb, "Zero periods of old modular forms") in the negative, together with its
+    follow-up question for general weight-2 newforms and a complete arithmetic explanation of
+    small-denominator vanishing. For K = Q(sqrt(-3)) with ring of integers Z[omega], the smallest
+    split prime p = 7 with factors varpi = 1 + 3 * omega and conj(varpi) = -2 - 3 * omega, the
+    CM elliptic curve E : y^2 = x^3 + varpi^2 / 4, its algebraic Hecke character psi of exact
+    conductor (3 * varpi), and the weight-2 Hecke theta newform f_psi in S_2^{new}(Gamma_0(189),
+    eps_7) with cubic Nebentypus eps_7 and nonzero fundamental period Omega = -i * sqrt(3) *
+    L(f_psi, 1), we compute all 288 eps_7-twisted Manin symbols over a 96-class quotient of
+    P^1(Z / 189 Z), prove a universal 3-adic Eisenstein coboundary ruling out all negative
+    exponents k < -v_7(b), derive an exact finite multiplicative-orbit vanishing criterion, and
+    construct unconditional counterexamples gamma_min^+ = [[190, 51], [7749, 2080]] in Gamma_1(189)
+    (plus the infinite family T^m gamma_min^+ and the conjugate counterexample gamma_min^- =
+    [[190, -51], [-7749, 2080]] for conj(varpi)) and gamma_min^{abs} = [[11152, 121],
+    [-156681, -1700]] in Gamma_1(189) for which int_0^{gamma 0} f_psi(7^k tau) dtau != 0 for all
+    k in Z, together with sharp optimality across all |d| < 1700 and all 0 < d < 2080, a general
+    positive-exponent vanishing law whenever p^j b_0 = 1 (mod d), and the non-CM counterexample
+    f_11(tau) = eta(tau)^2 eta(11 tau)^2 in S_2^{new}(Gamma_0(11)) at gamma_11 = [[23, 5],
+    [55, 12]] in Gamma_1(11) with exact three-value nonzero normalized period trajectory.
+  authors:
+    - "Shubham Milind Phal"
+    - "Gemini (Google DeepMind)"
+  responsible_maintainers:
+    - "Shubham Milind Phal"
+  license: "Apache-2.0"
+
+classification:
+  arxiv:
+    - "math.NT"
+  msc2020:
+    - "11F11"
+    - "11F67"
+    - "11G05"
+    - "11G15"
+
+sources:
+  - title: "Nonvanishing Cusp Periods of Old Modular Forms Along Prime-Power Orbits"
+    authors:
+      - "Shubham Milind Phal"
+      - "Gemini (Google DeepMind)"
+    type: "original-proof"
+    location: "paper/mathoverflow_495980.pdf"
+    relationship: "other"
+    note: >
+      Accompanying self-contained 24-page AMS paper (LaTeX source at paper/mathoverflow_495980.tex)
+      proving the universal positive-exponent vanishing law, the exact conductor-(3 * varpi) Hecke
+      character and all-good-prime Frobenius trace of E : y^2 = x^3 + varpi^2 / 4 via Jacobi sums
+      and Eisenstein cubic reciprocity, direct two-dimensional theta modularity and exact minimal
+      level 189 of f_psi and f_{conj(psi)}, nonvanishing of Omega = -i * sqrt(3) * L(f_psi, 1),
+      all 288 eps_7-twisted Manin symbols and the 3-adic Eisenstein coboundary, the finite-orbit
+      vanishing criterion, the counterexamples gamma_min^+, T^m gamma_min^+, gamma_min^-, and
+      gamma_min^{abs} on Gamma_1(189) with sharp exhaustive optimality for |d| < 1700 and 0 < d <
+      2080, and the level-11 non-CM counterexample f_11 at gamma_11 on Gamma_1(11), aligned 1-to-1
+      with all 64 public definitions and all 22 exported theorems of Mathoverflow495980.lean.
+    license: "Apache-2.0"
+    author_endorsement: "participated"
+  - title: "Zero periods of old modular forms"
+    authors:
+      - "yhb"
+    id: "https://mathoverflow.net/questions/495980"
+    type: "web post"
+    location: "MathOverflow Question 495980 (asked June 10, 2025; edited June 11, 2025)"
+    relationship: "background"
+    note: >
+      Original open problem asking whether, for a rational prime p splitting in K = Q(sqrt(-3))
+      with factor varpi, the Hecke character psi of the CM elliptic curve E : y^2 = x^3 +
+      varpi^2 / 4, the resulting weight-2 Hecke theta newform f on Gamma_1(N) with cubic
+      Nebentypus on Gamma_0(N), and every gamma in Gamma_1(N), there exists k in Z with
+      int_0^{gamma 0} f(p^k tau) dtau = 0, and whether the same holds for general weight-2
+      newforms.
+
+environment:
+  lean: "leanprover/lean4:v4.35.0-rc2"
+  dependencies:
+    - name: "mathlib"
+      url: "https://github.com/leanprover-community/mathlib4.git"
+      rev: "v4.35.0-rc2"
+
+build:
+  targets:
+    - "Mathoverflow495980"
+    - "Challenge"
+    - "Solution"
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Gemini"]
+      framework: "Google DeepMind multi-agent proving harness"
+      tool_setup: >
+        Gemini multi-agent system discovering and formalizing the p = 7 CM Hecke character and
+        Eisenstein cubic reciprocity Frobenius trace proof, two-dimensional Jacobi theta modularity
+        and exact minimal level 189 newform verification, functional-equation L-value lower bound,
+        96-class / 288-symbol eps_7-twisted Manin-symbol determination and 3-adic Eisenstein
+        coboundary, sharp Gamma_1(189) counterexamples and small-denominator optimality, and the
+        level-11 non-CM counterexample in Mathoverflow495980.lean, and performing independent
+        referee, comparator, and companion AMS LaTeX paper verification.
+      cost:
+        wall_time: "approximately 6 hours end-to-end"
+
+fidelity:
+  sorry_count: 0
+  axiom_count: 0
+  notes: >
+    Zero sorry, zero custom axioms (strictly standard Lean kernel axioms propext, Classical.choice,
+    and Quot.sound), zero native_decide or decide, zero set_option or maxHeartbeats overrides; all
+    22 exported theorems verified against the standalone pure-Mathlib Challenge.lean specification
+    via official Lean 4 comparator (enable_nanoda: true).
+
+review:
+  status: "reviewed"
+  reviewers:
+    - "Shubham Milind Phal"
+  notes: >
+    Independently audited for faithful statement alignment with MathOverflow Question 495980 (yhb,
+    June 10, 2025), non-vacuity and textbook accuracy across all 64 public definitions (CM curve
+    reduction and point counts, exact-conductor algebraic Hecke character, Hecke theta Fourier
+    coefficients, weight-2 cusp forms and Atkin-Lehner-Li newforms, and absolutely convergent
+    vertical-geodesic cusp period integrals verified equal to the horizontal contour limit),
+    numerical verification of all tables and period invariants, exact kernel replay of all 22
+    exported theorems via Lean 4 comparator, and full alignment with the 24-page companion paper
+    paper/mathoverflow_495980.pdf.
+
+alignment:
+  statements:
+    - source: "Section 2.1, Table 6"
+      lean: "Mathoverflow495980.split_prime_seven_factors"
+      module: "Mathoverflow495980"
+      status: "exact"
+      note: "Both varpi = 1 + 3 * omega and conj(varpi) = -2 - 3 * omega are split prime factors of p = 7 in Z[omega] with varpi * conj(varpi) = 7."
+    - source: "Section 2.1, Table 6"
+      lean: "Mathoverflow495980.eps7_cubic_dirichlet_char"
+      module: "Mathoverflow495980"
+      status: "exact"
+      note: "Both eps_7 and conj(eps_7) are cubic Dirichlet characters of exact multiplicative order 3 modulo 189."
+    - source: "Theorem 1.2(1), Proposition 2.2, Proposition 2.3"
+      lean: "Mathoverflow495980.heckeChar7_cm_curve_character"
+      module: "Mathoverflow495980"
+      status: "exact"
+      note: "The character psi = heckeChar7 is the algebraic Hecke character of exact conductor (3 * varpi) of E : y^2 = x^3 + varpi^2 / 4, matching Frobenius traces at all primes pi not dividing 6 * varpi."
+    - source: "Theorem 1.2(1), Proposition 2.3"
+      lean: "Mathoverflow495980.heckeChar7_minimal_model_all_good_primes"
+      module: "Mathoverflow495980"
+      status: "exact"
+      note: "Frobenius trace identity on the 2-integral model y^2 + varpi * y = x^3 at every good prime pi not dividing 3 * varpi (including the inert prime 2)."
+    - source: "Theorem 1.2(3), Section 2.2"
+      lean: "Mathoverflow495980.heckeChar7Conj_cm_curve_character"
+      module: "Mathoverflow495980"
+      status: "exact"
+      note: "The conjugate character conj(psi) is the algebraic Hecke character of exact conductor (3 * conj(varpi)) of E_{conj(varpi)} : y^2 = x^3 + conj(varpi)^2 / 4."
+    - source: "Section 2.3, Table 1"
+      lean: "Mathoverflow495980.heckeCoeff7_multiplicative"
+      module: "Mathoverflow495980"
+      status: "exact"
+      note: "Hecke theta coefficient representation, normalization, coprime multiplicativity, and all-prime Hecke recurrence for heckeCoeff7."
+    - source: "Theorem 1.2(2), Proposition 3.1, Proposition 3.2"
+      lean: "Mathoverflow495980.heckeTheta7_newform"
+      module: "Mathoverflow495980"
+      status: "exact"
+      note: "The Hecke theta series f_psi = heckeTheta7 is a normalized weight-2 newform of exact minimal level 189 with cubic Nebentypus eps_7."
+    - source: "Theorem 1.2(3), Proposition 3.1, Proposition 3.2"
+      lean: "Mathoverflow495980.heckeTheta7Conj_newform"
+      module: "Mathoverflow495980"
+      status: "exact"
+      note: "The conjugate Hecke theta series f_{conj(psi)} = heckeTheta7Conj is a normalized weight-2 newform of exact minimal level 189 with cubic Nebentypus conj(eps_7)."
+    - source: "Proposition 3.1(4), Section 3.1"
+      lean: "Mathoverflow495980.heckeTheta7_shift_and_gamma0_63"
+      module: "Mathoverflow495980"
+      status: "exact"
+      note: "Exact shift character f_psi(tau + 1/3) = omega * f_psi(tau) and Gamma_0(63) slash identity (f_psi |_2 [[1, 0], [63, 1]])(tau) = omega^2 * f_psi(tau)."
+    - source: "Theorem 1.2(4), Proposition 3.3"
+      lean: "Mathoverflow495980.cmFundamentalPeriod_ne_zero"
+      module: "Mathoverflow495980"
+      status: "exact"
+      note: "Nonvanishing of the fundamental CM period Omega = cmFundamentalPeriod != 0."
+    - source: "Theorem 1.1(1), Section 4.1"
+      lean: "Mathoverflow495980.oldformCuspPeriod_integrable_and_horizontal_limit"
+      module: "Mathoverflow495980"
+      status: "exact"
+      note: "Absolute Bochner integrability, convergence of the horizontal contour integral as epsilon -> 0^+, and prime-power scaling identity for oldformCuspPeriod."
+    - source: "Theorem 1.1(2), Section 4.1"
+      lean: "Mathoverflow495980.oldformCuspPeriod_vanishes_of_power_congruent_one"
+      module: "Mathoverflow495980"
+      status: "exact"
+      note: "Universal positive vanishing law: for any f in S_2(Gamma_0(N), chi) (N >= 2), prime p, and gamma in Gamma_1(N), if b = p^e b_0 and p^j b_0 = 1 (mod d), then I_f(p, j - e; gamma 0) = 0."
+    - source: "Theorem 1.3(1), Proposition 4.1"
+      lean: "Mathoverflow495980.heckeTheta7_modular_symbol_and_coboundary"
+      module: "Mathoverflow495980"
+      status: "exact"
+      note: "Exact evaluation of all 288 eps_7-twisted Manin symbols of f_psi on SL_2(Z) in (1/3) Z[omega] Omega and universal modulo-3 coboundary (-1 - 2 * omega)(1_{7|c} - 1_{7|d})."
+    - source: "Theorem 1.3(2), Section 4.3"
+      lean: "Mathoverflow495980.heckeTheta7_rational_period_dichotomy"
+      module: "Mathoverflow495980"
+      status: "exact"
+      note: "Sharp 3-adic dichotomy for rational periods P_{f_psi}(r): in Z[omega] Omega when 7 does not divide den(r), and in ((-1 - 2 * omega)/3 + Z[omega]) Omega (hence nonzero) when 7 divides den(r)."
+    - source: "Theorem 1.3(3), Section 4.3"
+      lean: "Mathoverflow495980.heckeTheta7_oldform_zero_period_iff"
+      module: "Mathoverflow495980"
+      status: "exact"
+      note: "Universal nonvanishing for all k < -v_7(b) and exact finite-orbit criterion reducing existence of a zero period to 0 <= j < |d|."
+    - source: "Theorem 1.4(1), Table 2, Section 5.1"
+      lean: "Mathoverflow495980.heckeTheta7_gammaMinPos_all_nonzero"
+      module: "Mathoverflow495980"
+      status: "exact"
+      note: "Minimal positive-denominator counterexample gamma_min^+ = [[190, 51], [7749, 2080]] in Gamma_1(189): exact 12-periodic Z[omega] orbit and I_{f_psi}(7, k; 51/2080) != 0 for all k in Z."
+    - source: "Theorem 1.4(1), Section 5.1"
+      lean: "Mathoverflow495980.heckeTheta7_infinite_counterexample_family"
+      module: "Mathoverflow495980"
+      status: "exact"
+      note: "Infinite family T^m gamma_min^+ in Gamma_1(189) (m in Z) with pairwise distinct rational cusps (51 + 2080 m)/2080 and everywhere-nonzero oldform periods for all k in Z."
+    - source: "Theorem 1.4(1), Section 5.1"
+      lean: "Mathoverflow495980.heckeTheta7Conj_gammaMinNeg_all_nonzero"
+      module: "Mathoverflow495980"
+      status: "exact"
+      note: "Conjugate split-factor counterexample gamma_min^- = [[190, -51], [-7749, 2080]] in Gamma_1(189) with I_{f_{conj(psi)}}(7, k; -51/2080) != 0 for all k in Z."
+    - source: "Theorem 1.4(2), Table 3, Table 4, Section 5.2"
+      lean: "Mathoverflow495980.heckeTheta7_gammaMinAbs_and_sharp_optimality"
+      module: "Mathoverflow495980"
+      status: "exact"
+      note: "Absolute minimal counterexample gamma_min^{abs} = [[11152, 121], [-156681, -1700]] in Gamma_1(189) (16-orbit) and sharp exhaustive vanishing for all |d| < 1700 and all 0 < d < 2080."
+    - source: "Proposition 6.1, Section 6.1"
+      lean: "Mathoverflow495980.newform11_is_weight_two_newform"
+      module: "Mathoverflow495980"
+      status: "exact"
+      note: "Self-contained proof that f_11(tau) = eta(tau)^2 eta(11 tau)^2 is a normalized weight-2 newform of exact level 11 with strictly positive periods Omega_11^+ > 0 and Omega_11^- > 0."
+    - source: "Theorem 1.4(3), Table 5, Section 6.2"
+      lean: "Mathoverflow495980.newform11_gamma11_exact_periods_and_disproof"
+      module: "Mathoverflow495980"
+      status: "exact"
+      note: "Exact three-value period evaluation at gamma_11 = [[23, 5], [55, 12]] in Gamma_1(11) giving I_{f_11}(11, k; 5/12) != 0 for all k in Z."
+    - source: "Theorem 1.4, Section 5.1"
+      lean: "Mathoverflow495980.mathoverflow_495980_disproof"
+      module: "Mathoverflow495980"
+      status: "exact"
+      note: "Unconditional negative resolution of MathOverflow Question 495980."
